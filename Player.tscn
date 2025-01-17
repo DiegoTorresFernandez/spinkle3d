@@ -46,3 +46,5 @@ theme_override_font_sizes/normal_font_size = 40
 text = "SPEED"
 fit_content = true
 metadata/_edit_use_anchors_ = true
+
+[node name="Git test please delete if you see this" type="Node3D" parent="."]
