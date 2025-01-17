@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://cwkxet50pew4y"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2ojhe"]
+radius = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mm1di"]
+radius = 2.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1j4w2"]
+radius = 3.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_f7ugy"]
+inner_radius = 0.95
+
+[node name="Cone Cast" type="Node3D"]
+
+[node name="First" type="ShapeCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -2.98023e-08, -1, 0, 1, -2.98023e-08, 0, 0, 0)
+shape = SubResource("SphereShape3D_2ojhe")
+target_position = Vector3(0, -7, 0)
+
+[node name="Middle" type="ShapeCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+shape = SubResource("SphereShape3D_mm1di")
+target_position = Vector3(0, -10, 0)
+
+[node name="Last" type="ShapeCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+shape = SubResource("SphereShape3D_1j4w2")
+target_position = Vector3(0, -15, 0)
+
+[node name="Close Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0551, 0, 0, 0, -7.45058e-09, -1.02357, 0, 0.289108, -8.9407e-08, 0, -0.00375348, -6.99774)
+mesh = SubResource("TorusMesh_f7ugy")
+
+[node name="Far Ring" type="MeshInstance3D" parent="Close Ring"]
+transform = Transform3D(2.85256, 0, 0, 0, 1.51508, 4.67497e-07, 0, 7.67736e-09, 3.02601, 0, -27.5488, 0.0162329)
+mesh = SubResource("TorusMesh_f7ugy")
+skeleton = NodePath("../..")
