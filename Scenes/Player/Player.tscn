@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://0g53i1ki023o"]
 
-[ext_resource type="Script" path="res://player_character.gd" id="1_xkxyb"]
-[ext_resource type="Texture2D" uid="uid://ch7x4w20fkncs" path="res://cef8d65dc057b0e1a7eaee3d9a3d6721-2298902138.jpg" id="2_qek1n"]
+[ext_resource type="Script" path="res://Scenes/Player/player_character.gd" id="1_xkxyb"]
+[ext_resource type="Texture2D" uid="uid://ch7x4w20fkncs" path="res://Assets/Images/cef8d65dc057b0e1a7eaee3d9a3d6721-2298902138.jpg" id="2_qek1n"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gna4v"]
 albedo_texture = ExtResource("2_qek1n")

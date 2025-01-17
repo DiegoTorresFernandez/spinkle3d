@@ -1,11 +1,11 @@
 [gd_scene load_steps=10 format=3 uid="uid://dfbd1d0gr7wjt"]
 
-[ext_resource type="Texture2D" uid="uid://du7ognv1coawx" path="res://real.png" id="1_284ae"]
-[ext_resource type="Texture2D" uid="uid://du8yevap7v7n8" path="res://GdUB-9NXgAAAs7B.jpeg" id="1_bcdtm"]
-[ext_resource type="PackedScene" uid="uid://0g53i1ki023o" path="res://Player.tscn" id="2_es10u"]
+[ext_resource type="Texture2D" uid="uid://du7ognv1coawx" path="res://Assets/Images/real.png" id="1_gd48w"]
+[ext_resource type="PackedScene" uid="uid://0g53i1ki023o" path="res://Scenes/Player/Player.tscn" id="2_m1dpt"]
+[ext_resource type="Texture2D" uid="uid://du8yevap7v7n8" path="res://Assets/Images/GdUB-9NXgAAAs7B.jpeg" id="3_6pci5"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_lrdom"]
-panorama = ExtResource("1_284ae")
+panorama = ExtResource("1_gd48w")
 
 [sub_resource type="Sky" id="Sky_hpmdo"]
 sky_material = SubResource("PanoramaSkyMaterial_lrdom")
@@ -22,7 +22,7 @@ fog_height = -1024.0
 fog_height_density = 6.2552
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aj01g"]
-albedo_texture = ExtResource("1_bcdtm")
+albedo_texture = ExtResource("3_6pci5")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_tnm5q"]
 
@@ -35,7 +35,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0310278, 9.53674e-07, -0.0
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_cfger")
 
-[node name="PlayerCharacter" parent="." instance=ExtResource("2_es10u")]
+[node name="PlayerCharacter" parent="." instance=ExtResource("2_m1dpt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86564, 0)
 linear_damp = 0.0
 
