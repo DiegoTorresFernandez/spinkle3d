@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://dfbd1d0gr7wjt"]
 
-[ext_resource type="Texture2D" uid="uid://do5k02grhaxjn" path="res://Assets/Placeholder.png" id="1_wl2a2"]
+[ext_resource type="Texture2D" uid="uid://do5k02grhaxjn" path="res://Assets/Images/Placeholder.png" id="1_wl2a2"]
 [ext_resource type="PackedScene" uid="uid://0g53i1ki023o" path="res://Scenes/Player/Player.tscn" id="2_m1dpt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mc7mc"]
@@ -21,7 +21,6 @@ albedo_texture = ExtResource("1_wl2a2")
 [sub_resource type="Environment" id="Environment_vgaup"]
 background_mode = 1
 background_color = Color(1, 1, 1, 1)
-background_energy_multiplier = 0.8
 
 [node name="Node3D" type="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0310278, 9.53674e-07, -0.000405788)
@@ -38,7 +37,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00038246, 1.90735e-06, 0.0
 shape = SubResource("ConvexPolygonShape3D_lilw7")
 
 [node name="Wall" type="MeshInstance3D" parent="."]
-transform = Transform3D(4.179, 0, 0, 0, 3, 0, 0, 0, 1, 6.383, 2, -16.924)
+transform = Transform3D(4.179, 0, 0, 0, 3, 0, 0, 0, 1, 0.0117154, 2, -2.72395)
 material_override = SubResource("StandardMaterial3D_rhyek")
 mesh = SubResource("BoxMesh_f6iqp")
 skeleton = NodePath("")

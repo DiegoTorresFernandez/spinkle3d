@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://bysvfuxp5qgd2"]
+
+[ext_resource type="PackedScene" uid="uid://cwkxet50pew4y" path="res://Scenes/Cone Cast/Cone Cast.tscn" id="1_420aw"]
+[ext_resource type="Script" path="res://Scenes/Camera/Camera Movement.gd" id="1_wmxkt"]
+
+[sub_resource type="GDScript" id="GDScript_pncf6"]
+
+[sub_resource type="GDScript" id="GDScript_0ongj"]
+
+[node name="Camera" type="Node3D"]
+script = SubResource("GDScript_pncf6")
+
+[node name="TwistPivot" type="Node3D" parent="."]
+script = SubResource("GDScript_0ongj")
+
+[node name="PitchPivot" type="Node3D" parent="TwistPivot"]
+
+[node name="Camera3D" type="Camera3D" parent="TwistPivot/PitchPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0.45, 2.27661)
+script = ExtResource("1_wmxkt")
+
+[node name="Cone Cast" parent="TwistPivot/PitchPivot/Camera3D" instance=ExtResource("1_420aw")]

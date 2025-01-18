@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://do5k02grhaxjn"
-path.s3tc="res://.godot/imported/Placeholder.png-49bf37bd92ae8829617f2a8b0c22f53e.s3tc.ctex"
+path.s3tc="res://.godot/imported/Placeholder.png-11af657f1a70402b834b195fe1937a8a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/Placeholder.png"
-dest_files=["res://.godot/imported/Placeholder.png-49bf37bd92ae8829617f2a8b0c22f53e.s3tc.ctex"]
+source_file="res://Assets/Images/Placeholder.png"
+dest_files=["res://.godot/imported/Placeholder.png-11af657f1a70402b834b195fe1937a8a.s3tc.ctex"]
 
 [params]
 
