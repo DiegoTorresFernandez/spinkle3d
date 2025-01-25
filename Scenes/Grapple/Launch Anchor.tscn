@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnu2dovdpd8uc"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_cgul3"]
+
+[node name="Launch Anchor" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_cgul3")

@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://ciwefpicebj16"]
+
+[ext_resource type="PackedScene" uid="uid://bysvfuxp5qgd2" path="res://Scenes/Camera/Camera.tscn" id="1_ebuyu"]
+[ext_resource type="Script" path="res://Scenes/PhysPlayer/PhysPlayer Movement.gd" id="1_wqkbp"]
+[ext_resource type="Texture2D" uid="uid://rxucy3h2nl5x" path="res://Assets/Images/Screenshot_2023-03-10_223112.png" id="2_ddatp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fvgax"]
+albedo_texture = ExtResource("2_ddatp")
+
+[sub_resource type="SphereMesh" id="SphereMesh_0a1n0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_t8enf"]
+
+[node name="PhysPlayer" type="Node3D"]
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_wqkbp")
+SPEED = 25
+SLOWDOWN_COEFFICIENT = 4
+
+[node name="Camera" parent="RigidBody3D" instance=ExtResource("1_ebuyu")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, -0.7, 0)
+material_override = SubResource("StandardMaterial3D_fvgax")
+mesh = SubResource("SphereMesh_0a1n0")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+shape = SubResource("SphereShape3D_t8enf")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="RigidBody3D"]
+offset_right = 244.0
+offset_bottom = 43.0
+text = "Speed:"
