@@ -1,7 +1,7 @@
 extends RigidBody3D
 
 var forces = Vector3.ZERO
-@export var SPEED = 50
+@export var SPEED = 30
 @export var SLOWDOWN_COEFFICIENT = 1
 @onready var camera = $Camera/TwistPivot/PitchPivot/Camera3D
 @onready var mesh = $"Player Mesh"
@@ -20,15 +20,17 @@ func _process(delta: float) -> void:
 	
 	var direction = (input_dir.x * right + input_dir.y * forward).normalized()
 	
-	mesh.global_transform.basis = Basis(forward, Vector3(0, 1, 0), right)
-	
 	# Adjust the forces based on input
 	if direction != Vector3.ZERO:
 		forces = direction * SPEED
+		
+		if(forces.length() > 0):
+			mesh.global_transform.basis = Basis(forward, Vector3(0, 1, 0), right)
+		
 	else:
 		# Gradually reduce the forces to simulate friction
 		forces = forces.move_toward(Vector3.ZERO, SPEED * SLOWDOWN_COEFFICIENT * delta)
 	
 	# Apply forces every physics frame
 	apply_central_force(forces)
-	devLabel.text = str(forces)
+	devLabel.text = str(forces.length())
