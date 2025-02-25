@@ -1,17 +1,34 @@
 extends Node3D
 
-func _on_vision_timer_timeout() -> void:
+@onready var targetTexture = $TargetReticle
+@onready var raycast = $VisionRaycast
+@onready var found = false
+@onready var collider
+
+func _process(_delta: float) -> void:
 	var overlaps = $"Grapple Collision".get_overlapping_bodies()
+	found = false;
 	if overlaps.size() > 0:
 		for overlap in overlaps:
 			if overlap.name == "Launch Anchor":
-				var position = overlap.global_transform.origin
-				$VisionRaycast.look_at(position, Vector3.UP)
-				$VisionRaycast.force_raycast_update()
+				raycast.look_at(overlap.global_transform.origin, Vector3.UP)
+				raycast.force_raycast_update()
 				
-				if $VisionRaycast.is_colliding():
-					var collider = $VisionRaycast.get_collider()
+				if raycast.is_colliding():
+					collider = raycast.get_collider()
 					
 					if collider.name == "Launch Anchor":
-						$VisionRaycast.debug_shape_custom_color = Color(0,0,174)
-						print("I see! (WIN!)")
+						found = true;
+						raycast.debug_shape_custom_color = Color(0,0,174)
+						raycast.visible = true
+						targetTexture.setVisibility(true)
+						targetTexture.global_transform.origin = collider.global_transform.origin
+		if not found:
+			targetTexture.setVisibility(false)
+			raycast.visible = false
+
+func anchor_in_range() -> bool:
+	return found
+	
+func get_launch_anchor() -> Vector3:
+	return collider.global_transform.origin

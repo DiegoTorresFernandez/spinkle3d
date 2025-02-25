@@ -21,6 +21,8 @@ axis_lock_angular_y = true
 axis_lock_angular_z = true
 mass = 4.5
 script = ExtResource("1_wqkbp")
+SPEED = 75
+SLOWDOWN_COEFFICIENT = 5
 
 [node name="Grapple" type="Node3D" parent="RigidBody3D"]
 script = ExtResource("2_xg88j")
@@ -28,7 +30,10 @@ script = ExtResource("2_xg88j")
 [node name="Camera" parent="RigidBody3D" instance=ExtResource("1_ebuyu")]
 
 [node name="Grapple Collision" parent="RigidBody3D/Camera" instance=ExtResource("3_8t3l1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007, -0.7, -0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007, -0.7, 0)
+
+[node name="Cone Guide" type="Node3D" parent="RigidBody3D/Camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.708, -10.7642)
 
 [node name="Player Hitbox" type="CollisionShape3D" parent="RigidBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
@@ -36,7 +41,6 @@ shape = SubResource("SphereShape3D_t8enf")
 
 [node name="Player Mesh" type="MeshInstance3D" parent="RigidBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
-visible = false
 material_override = SubResource("StandardMaterial3D_fvgax")
 mesh = SubResource("SphereMesh_0a1n0")
 skeleton = NodePath("../..")

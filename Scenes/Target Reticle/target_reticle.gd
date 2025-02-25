@@ -14,8 +14,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if camera.is_position_in_frustum(global_position):
-		target_reticle.show()
 		var reticle_position = camera.unproject_position(global_position)
 		target_reticle.set_global_position(reticle_position - reticle_offset)
-	else:
-		target_reticle.hide()
+		
+func setVisibility(status : bool) -> void:
+	$TextureRect.visible = status
