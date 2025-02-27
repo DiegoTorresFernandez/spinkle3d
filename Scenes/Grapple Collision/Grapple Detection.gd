@@ -30,5 +30,11 @@ func _process(_delta: float) -> void:
 func anchor_in_range() -> bool:
 	return found
 	
-func get_launch_anchor() -> Vector3:
+func get_launch_anchor_position() -> Vector3:
 	return collider.global_transform.origin
+	
+func get_launch_anchor_type() -> int:
+	if(collider.name == "Launch Anchor"):
+		return 1
+	else:
+		return -1

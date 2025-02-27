@@ -27,6 +27,10 @@ SLOWDOWN_COEFFICIENT = 5
 [node name="Grapple" type="Node3D" parent="RigidBody3D"]
 script = ExtResource("2_xg88j")
 
+[node name="Timer" type="Timer" parent="RigidBody3D/Grapple"]
+wait_time = 10.0
+one_shot = true
+
 [node name="Camera" parent="RigidBody3D" instance=ExtResource("1_ebuyu")]
 
 [node name="Grapple Collision" parent="RigidBody3D/Camera" instance=ExtResource("3_8t3l1")]
