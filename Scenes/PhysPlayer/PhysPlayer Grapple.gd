@@ -1,23 +1,14 @@
 extends Node3D
 
-@onready var grapple_force = 5000
+@export var grapple_force = 20
+@export var grappleDelay = 0.5
 @onready var grappleManager = $"../Camera/Grapple Collision"
 @onready var playerBody = $".."
 
-func _input(event: InputEvent) -> void:
-	if(event.is_action_pressed("left_click")):
-		if(grappleManager.anchor_in_range()):
-			var vector_to_anchor = global_position.direction_to(grappleManager.get_launch_anchor_position())
-			if(grappleManager.get_launch_anchor_type() == 1):
-				zip_to(vector_to_anchor)
-
-func zip_to(vector_to_anchor) -> void:
-	var delta = get_physics_process_delta_time()
-	playerBody.can_move = false
-	await wait(1)
-	playerBody.apply_central_impulse(vector_to_anchor*grapple_force*delta)
-	playerBody.can_move = true
-
-func wait(seconds: float) -> void:
-	$Timer.start(seconds)
-	await $Timer.timeout
+func _input(_event: InputEvent) -> void:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and grappleManager.get_launch_anchor_type() == 1:
+		var direction = (grappleManager.get_launch_anchor_position() - playerBody.global_transform.origin).normalized()
+		$"../../stretch".play()
+		await playerBody.zip_to(direction, grapple_force, grappleDelay, 0.75)
+		$"../../stretch".stop()
+		$"../../snap".play()

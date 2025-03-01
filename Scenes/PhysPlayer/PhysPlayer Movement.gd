@@ -1,8 +1,8 @@
 extends RigidBody3D
 
 var forces = Vector3.ZERO
-@export var SPEED = 30
-@export var SLOWDOWN_COEFFICIENT = 1
+@export var SPEED = 75
+@export var SLOWDOWN_COEFFICIENT = 5
 @onready var can_move = true
 @onready var camera = $Camera/TwistPivot/PitchPivot/Camera3D
 @onready var mesh = $"Player Mesh"
@@ -36,3 +36,29 @@ func _process(delta: float) -> void:
 		# Apply forces every physics frame
 		apply_central_force(forces)
 	devLabel.text = str(forces.length())
+
+
+
+
+
+func zip_to(vector_to_anchor, grapple_force, seconds, offset_y) -> void:
+	can_move = false
+	
+	if seconds > 0:
+		$Timer.start(seconds)
+		await $Timer.timeout
+	
+	var offset = Vector3.UP
+	offset.y -= offset_y
+
+	# Calculate the desired velocity
+	var velocity = (vector_to_anchor + offset).normalized() * grapple_force
+	linear_velocity = velocity
+	can_move = true
+
+
+
+
+
+func set_speed(speed):
+	SPEED = speed

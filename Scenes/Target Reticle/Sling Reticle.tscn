@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bnvgcfh75hjqv"]
+
+[ext_resource type="Script" path="res://Scenes/Target Reticle/sling_reticle.gd" id="1_c8fbg"]
+[ext_resource type="Texture2D" uid="uid://bkcs81wskqes6" path="res://Assets/Images/targeted.png" id="2_gk54n"]
+
+[node name="SlingReticle" type="Node3D"]
+script = ExtResource("1_c8fbg")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.294118)
+offset_top = -45.5
+offset_right = 64.0
+offset_bottom = 18.5
+rotation = 0.78605
+texture = ExtResource("2_gk54n")
+expand_mode = 1

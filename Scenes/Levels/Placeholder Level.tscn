@@ -1,8 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://dfbd1d0gr7wjt"]
+[gd_scene load_steps=12 format=3 uid="uid://dfbd1d0gr7wjt"]
 
 [ext_resource type="Texture2D" uid="uid://do5k02grhaxjn" path="res://Assets/Images/Placeholder.png" id="1_wl2a2"]
 [ext_resource type="PackedScene" uid="uid://ciwefpicebj16" path="res://Scenes/PhysPlayer/PhysPlayer.tscn" id="2_suupu"]
 [ext_resource type="PackedScene" uid="uid://bnu2dovdpd8uc" path="res://Scenes/Grapple/Launch Anchor.tscn" id="3_ekymd"]
+[ext_resource type="PackedScene" uid="uid://8nsoiknqgray" path="res://Scenes/Grapple/Sling Anchor.tscn" id="4_1bfri"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mc7mc"]
 albedo_texture = ExtResource("1_wl2a2")
@@ -95,3 +96,9 @@ collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall3/StaticBody3D"]
 shape = SubResource("BoxShape3D_xrgyu")
+
+[node name="Sling Anchor" parent="." instance=ExtResource("4_1bfri")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.09024, 3.82986, -0.798055)
+
+[node name="Sling Anchor2" parent="." instance=ExtResource("4_1bfri")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9173, 5.60993, -3.5625)
