@@ -7,7 +7,9 @@ var forces = Vector3.ZERO
 @onready var camera = $Camera/TwistPivot/PitchPivot/Camera3D
 @onready var mesh = $"Player Mesh"
 @onready var grappleCone = $"Camera/Grapple Collision"
-@onready var devLabel = $RichTextLabel
+@onready var speedLabel = $SpeedLabel
+@onready var fpsLabel = $FPSLabel
+@onready var isHolding = false
 
 func _process(delta: float) -> void:
 	if can_move == true:
@@ -32,10 +34,13 @@ func _process(delta: float) -> void:
 		else:
 			# Gradually reduce the forces to simulate friction
 			forces = forces.move_toward(Vector3.ZERO, SPEED * SLOWDOWN_COEFFICIENT * delta)
+			if abs(linear_velocity.x) < 0.0001 and abs(linear_velocity.y) < 0.0001 and abs(linear_velocity.z) < 0.0001:
+				linear_velocity = Vector3.ZERO
 		
 		# Apply forces every physics frame
 		apply_central_force(forces)
-	devLabel.text = str(forces.length())
+	speedLabel.text = "Input Speed: " + str(forces.length()) + "   Velocity: " + str(linear_velocity)
+	fpsLabel.text = "FPS: %s" % [Engine.get_frames_per_second()]
 
 
 

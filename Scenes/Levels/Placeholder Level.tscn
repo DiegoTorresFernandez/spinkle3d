@@ -102,3 +102,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.09024, 3.82986, -0.798055)
 
 [node name="Sling Anchor2" parent="." instance=ExtResource("4_1bfri")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9173, 5.60993, -3.5625)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.951594, 0, -0.307357, 0, 1, 0, 0.307357, 0, 0.951594, -12.974, 3.6322, 5.03589)

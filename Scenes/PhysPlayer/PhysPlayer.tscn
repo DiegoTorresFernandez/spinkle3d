@@ -53,11 +53,18 @@ material_override = SubResource("StandardMaterial3D_fvgax")
 mesh = SubResource("SphereMesh_0a1n0")
 skeleton = NodePath("../..")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="RigidBody3D"]
+[node name="SpeedLabel" type="RichTextLabel" parent="RigidBody3D"]
+modulate = Color(0.939089, 0, 0.0845811, 1)
+offset_top = 17.0
+offset_right = 907.0
+offset_bottom = 60.0
+text = "Speed:"
+
+[node name="FPSLabel" type="RichTextLabel" parent="RigidBody3D"]
 modulate = Color(0.939089, 0, 0.0845811, 1)
 offset_right = 244.0
 offset_bottom = 43.0
-text = "Speed:"
+text = "FPS:"
 
 [node name="stretch" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("7_muqq7")
