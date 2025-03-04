@@ -9,6 +9,7 @@ points = PackedVector3Array(-0.000195742, 1, -0.000195742, 0.194988, -1, -0.9808
 
 [node name="GrappleCone" type="Node3D"]
 script = ExtResource("1_nbgcg")
+slingAnchorDetectionDistanceWhenHolding = -11
 
 [node name="Grapple Collision" type="Area3D" parent="."]
 collision_layer = 2

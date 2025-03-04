@@ -1,8 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://ciwefpicebj16"]
+[gd_scene load_steps=13 format=3 uid="uid://ciwefpicebj16"]
 
 [ext_resource type="PackedScene" uid="uid://bysvfuxp5qgd2" path="res://Scenes/Camera/Camera.tscn" id="1_ebuyu"]
 [ext_resource type="Script" path="res://Scenes/PhysPlayer/PhysPlayer Movement.gd" id="1_wqkbp"]
 [ext_resource type="Texture2D" uid="uid://rxucy3h2nl5x" path="res://Assets/Images/Screenshot_2023-03-10_223112.png" id="2_ddatp"]
+[ext_resource type="Script" path="res://Scenes/PhysPlayer/PhysPlayer Jump.gd" id="2_xeb3e"]
 [ext_resource type="Script" path="res://Scenes/PhysPlayer/PhysPlayer Grapple.gd" id="2_xg88j"]
 [ext_resource type="PackedScene" uid="uid://bnjetciab1rm7" path="res://Scenes/Grapple Collision/Grapple Collision.tscn" id="3_8t3l1"]
 [ext_resource type="Script" path="res://Scenes/PhysPlayer/PhysPlayer Sling.gd" id="3_dfj0m"]
@@ -29,8 +30,12 @@ script = ExtResource("1_wqkbp")
 wait_time = 10.0
 one_shot = true
 
+[node name="Jump" type="Node3D" parent="RigidBody3D"]
+script = ExtResource("2_xeb3e")
+
 [node name="Grapple" type="Node3D" parent="RigidBody3D"]
 script = ExtResource("2_xg88j")
+grappleDelay = 0.1
 
 [node name="Sling" type="Node3D" parent="RigidBody3D"]
 script = ExtResource("3_dfj0m")
