@@ -71,7 +71,7 @@ func _input(event: InputEvent) -> void:
 		if earnedLaunch:
 			snapSound.play()
 			var direction = (anchorPosition - playerBody.global_transform.origin).normalized()
-			playerBody.zip_to(direction, grapple_force * abs(newDistanceFromAnchor), 0, 0.75)
+			playerBody.zip_to(direction, grapple_force, 0, 0.75)
 			earnedLaunch = false
 		playerBody.isHolding = false
 		playerBody.can_move = true
