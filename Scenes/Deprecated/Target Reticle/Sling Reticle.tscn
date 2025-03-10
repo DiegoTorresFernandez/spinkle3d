@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://bnvgcfh75hjqv"]
 
-[ext_resource type="Script" path="res://Scenes/Target Reticle/sling_reticle.gd" id="1_c8fbg"]
+[ext_resource type="Script" path="res://Scenes/Deprecated/Target Reticle/sling_reticle.gd" id="1_c8fbg"]
 [ext_resource type="Texture2D" uid="uid://bkcs81wskqes6" path="res://Assets/Images/targeted.png" id="2_gk54n"]
 
 [node name="SlingReticle" type="Node3D"]

@@ -4,12 +4,8 @@ var pitch = 0.0
 var twist = 0.0
 @export var sensitivity = 0.1
 
-@onready var pitchPivot = self.get_parent()
-@onready var twistPivot = self.get_parent().get_parent()
-
-
-
-
+@onready var pitchPivot = $".."
+@onready var twistPivot = $"../.."
 
 func _input(event: InputEvent) -> void:
 	# Check if the event is a mouse motion event.
@@ -31,3 +27,6 @@ func _input(event: InputEvent) -> void:
 func _ready() -> void:
 	# Capture the mouse cursor for camera control.
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+func getBasis() -> Basis:
+	return self.global_basis

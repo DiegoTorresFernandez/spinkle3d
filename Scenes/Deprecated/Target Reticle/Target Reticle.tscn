@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dfedym0o0amut"]
 
-[ext_resource type="Script" path="res://Scenes/Target Reticle/target_reticle.gd" id="1_vtbp5"]
+[ext_resource type="Script" path="res://Scenes/Deprecated/Target Reticle/target_reticle.gd" id="1_vtbp5"]
 [ext_resource type="Texture2D" uid="uid://bkcs81wskqes6" path="res://Assets/Images/targeted.png" id="2_iluqi"]
 
 [node name="TargetReticle" type="Node3D"]

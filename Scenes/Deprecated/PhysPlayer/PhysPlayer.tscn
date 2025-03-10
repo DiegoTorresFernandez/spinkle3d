@@ -1,0 +1,58 @@
+[gd_scene load_steps=12 format=3 uid="uid://ciwefpicebj16"]
+
+[ext_resource type="PackedScene" uid="uid://bysvfuxp5qgd2" path="res://Scenes/Camera/Camera.tscn" id="1_ebuyu"]
+[ext_resource type="Texture2D" uid="uid://diquik3y61183" path="res://Assets/Images/icon.svg" id="1_uu4m8"]
+[ext_resource type="Script" path="res://Scenes/Player/Player Movement.gd" id="1_xojum"]
+[ext_resource type="Texture2D" uid="uid://rxucy3h2nl5x" path="res://Assets/Images/Screenshot_2023-03-10_223112.png" id="2_ddatp"]
+[ext_resource type="Script" path="res://Scenes/Camera/Camera Guide.gd" id="3_ieqha"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wsq2k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yyc2g"]
+albedo_texture = ExtResource("2_ddatp")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6k7c0"]
+albedo_texture = ExtResource("1_uu4m8")
+
+[sub_resource type="SphereMesh" id="SphereMesh_c6txe"]
+material = SubResource("StandardMaterial3D_6k7c0")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kbgpa"]
+margin = 0.0
+radius = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_po67i"]
+margin = 0.0
+radius = 0.1
+
+[node name="PhysPlayer" type="Node3D"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+collision_layer = 9
+script = ExtResource("1_xojum")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+shape = SubResource("SphereShape3D_wsq2k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D"]
+material_override = SubResource("StandardMaterial3D_yyc2g")
+mesh = SubResource("SphereMesh_c6txe")
+
+[node name="Camera Guide" type="RigidBody3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+gravity_scale = 0.0
+lock_rotation = true
+script = ExtResource("3_ieqha")
+
+[node name="Area3D" type="Area3D" parent="Camera Guide"]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera Guide/Area3D"]
+shape = SubResource("SphereShape3D_kbgpa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera Guide"]
+shape = SubResource("SphereShape3D_po67i")
+
+[node name="Camera" parent="Camera Guide" instance=ExtResource("1_ebuyu")]

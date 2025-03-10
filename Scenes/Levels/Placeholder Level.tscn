@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://do5k02grhaxjn" path="res://Assets/Images/Placeholder.png" id="1_wl2a2"]
 [ext_resource type="Texture2D" uid="uid://d4ht1aighskw" path="res://Assets/Images/tempgrass.jpg" id="2_smwt2"]
-[ext_resource type="PackedScene" uid="uid://ciwefpicebj16" path="res://Scenes/PhysPlayer/PhysPlayer.tscn" id="2_suupu"]
-[ext_resource type="PackedScene" uid="uid://bnu2dovdpd8uc" path="res://Scenes/Grapple/Launch Anchor/Launch Anchor.tscn" id="3_ekymd"]
-[ext_resource type="PackedScene" uid="uid://8nsoiknqgray" path="res://Scenes/Grapple/Sling Anchor/Sling Anchor.tscn" id="4_1bfri"]
+[ext_resource type="PackedScene" uid="uid://ciwefpicebj16" path="res://Scenes/Deprecated/PhysPlayer/PhysPlayer.tscn" id="2_suupu"]
+[ext_resource type="PackedScene" uid="uid://bnu2dovdpd8uc" path="res://Scenes/Deprecated/Grapple/Launch Anchor/Launch Anchor.tscn" id="3_ekymd"]
+[ext_resource type="PackedScene" uid="uid://8nsoiknqgray" path="res://Scenes/Deprecated/Grapple/Sling Anchor/Sling Anchor.tscn" id="4_1bfri"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chn4y"]
 albedo_texture = ExtResource("2_smwt2")
@@ -65,6 +65,7 @@ collision_layer = 3
 collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0)
 shape = SubResource("BoxShape3D_xrgyu")
 
 [node name="Wall2" type="MeshInstance3D" parent="."]
@@ -99,7 +100,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.09024, 3.82986, -0.798055)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9173, 5.60993, -3.5625)
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(0.951594, 0, -0.307357, 0, 1, 0, 0.307357, 0, 0.951594, -12.974, 3.6322, 5.03589)
+transform = Transform3D(0.951594, 0, -0.307357, 0, 1, 0, 0.307357, 0, 0.951594, -2.51804, 3.6322, 5.03589)
 
 [node name="Floor2" type="MeshInstance3D" parent="."]
 transform = Transform3D(25.8636, 0, 0, 0, 1.0113, 0, 0, 0, 15.1383, 0, 4.20114, 22.436)
