@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://do5k02grhaxjn" path="res://Assets/Images/Placeholder.png" id="1_wl2a2"]
 [ext_resource type="Texture2D" uid="uid://d4ht1aighskw" path="res://Assets/Images/tempgrass.jpg" id="2_smwt2"]
-[ext_resource type="PackedScene" uid="uid://ciwefpicebj16" path="res://Scenes/Deprecated/PhysPlayer/PhysPlayer.tscn" id="2_suupu"]
 [ext_resource type="PackedScene" uid="uid://bnu2dovdpd8uc" path="res://Scenes/Deprecated/Grapple/Launch Anchor/Launch Anchor.tscn" id="3_ekymd"]
 [ext_resource type="PackedScene" uid="uid://8nsoiknqgray" path="res://Scenes/Deprecated/Grapple/Sling Anchor/Sling Anchor.tscn" id="4_1bfri"]
+[ext_resource type="PackedScene" uid="uid://closw34q1bjb6" path="res://Scenes/Player/Player.tscn" id="5_ef0pu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chn4y"]
 albedo_texture = ExtResource("2_smwt2")
@@ -36,10 +36,6 @@ volumetric_fog_length = 1.0
 albedo_texture = ExtResource("1_wl2a2")
 
 [node name="Placeholder Level" type="Node3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0310278, 9.53674e-07, -0.000405788)
-
-[node name="PhysPlayer" parent="." instance=ExtResource("2_suupu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.85427, 0)
 
 [node name="Floor" type="MeshInstance3D" parent="."]
 transform = Transform3D(196.096, 0, 0, 0, 1.0113, 0, 0, 0, 144.957, 0, 0, 0)
@@ -99,9 +95,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.09024, 3.82986, -0.798055)
 [node name="Sling Anchor2" parent="." instance=ExtResource("4_1bfri")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9173, 5.60993, -3.5625)
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(0.951594, 0, -0.307357, 0, 1, 0, 0.307357, 0, 0.951594, -2.51804, 3.6322, 5.03589)
-
 [node name="Floor2" type="MeshInstance3D" parent="."]
 transform = Transform3D(25.8636, 0, 0, 0, 1.0113, 0, 0, 0, 15.1383, 0, 4.20114, 22.436)
 material_override = SubResource("StandardMaterial3D_6mrqn")
@@ -114,3 +107,6 @@ collision_mask = 3
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Floor2/StaticBody3D"]
 shape = SubResource("ConvexPolygonShape3D_4ohnl")
+
+[node name="PhysPlayer" parent="." instance=ExtResource("5_ef0pu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54682, 3.44706, 1.43915)
