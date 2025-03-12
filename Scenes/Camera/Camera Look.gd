@@ -5,6 +5,7 @@ var twist = 0.0
 var deadzone = 0
 @export var sensitivity = 0.1
 @export var controllerSensitivity = 2.5
+@export var movementPanSensitivity = 1
 
 @onready var pitchPivot = $".."
 @onready var twistPivot = $"../.."
@@ -36,9 +37,14 @@ func _process(delta: float) -> void:
 		var currentSensitivity = controllerSensitivity * currentInput.length()
 		twist -= currentInput.x * currentSensitivity
 		pitch -= currentInput.y * currentSensitivity
-		clamp(pitch, -70, 90)
+		pitch = clamp(pitch, -70, 90)
+		
+		if(abs(player.input_dir.x)>0.5):
+			twist -= player.input_dir.x * movementPanSensitivity
+			
 		twistPivot.rotation_degrees.y = twist
 		pitchPivot.rotation_degrees.x = pitch
+		
 
 func lookTowards(position: Vector3) -> void:
 	self.look_at(position, Vector3.UP)
