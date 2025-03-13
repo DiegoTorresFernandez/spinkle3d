@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://ci1mhqbbkxsxh"]
+
+[ext_resource type="Texture2D" uid="uid://bjjadwtbstj46" path="res://Assets/Images/inputoverlay.png" id="1_uv630"]
+[ext_resource type="Script" uid="uid://chramwa7et1yd" path="res://Scenes/Player/input_overlay.gd" id="2_brl85"]
+[ext_resource type="Texture2D" uid="uid://badc6nqq2qy43" path="res://Assets/Images/stick.png" id="3_l631x"]
+[ext_resource type="Texture2D" uid="uid://bbbmrq7kisj2f" path="res://Assets/Images/pressed.png" id="4_ty2dt"]
+
+[node name="Controller Overlay" type="Sprite2D"]
+texture = ExtResource("1_uv630")
+script = ExtResource("2_brl85")
+
+[node name="Left Stick" type="Sprite2D" parent="."]
+position = Vector2(-45.0001, -35)
+texture = ExtResource("3_l631x")
+
+[node name="Right Stick" type="Sprite2D" parent="."]
+position = Vector2(21, -8)
+texture = ExtResource("3_l631x")
+
+[node name="ButtonPress" type="Sprite2D" parent="."]
+position = Vector2(44, -24)
+scale = Vector2(0.00683598, 0.00683595)
+texture = ExtResource("4_ty2dt")
+
+[node name="Left Bumper" type="Node2D" parent="."]
+position = Vector2(-44, -66)
+
+[node name="Right Bumper" type="Node2D" parent="."]
+position = Vector2(42, -66)
+
+[node name="A" type="Node2D" parent="."]
+position = Vector2(44, -24)
