@@ -13,10 +13,6 @@ func _process(delta: float) -> void:
 	#getting rid of 'not charged'
 	if not charged and charging:
 		currentCharge += delta
-		
-		if int(currentCharge/chargeTime*100)%10==0:
-			print(int(currentCharge/chargeTime*100),"% to charge")
-			
 		if currentCharge >= chargeTime:
 			print("Charged!")
 			charged = true
@@ -25,10 +21,6 @@ func _process(delta: float) -> void:
 	
 	elif currentCharge>0:
 		chargeHoldTime += delta
-		
-		if int(chargeHoldTime/maxChargeHoldTime*100)%10==0:
-			print(int(chargeHoldTime/maxChargeHoldTime*100),"% to discharge")
-			
 		if chargeHoldTime >= maxChargeHoldTime:
 			print("Charge Lost!")
 			resetCharge()

@@ -32,7 +32,6 @@ radius = 0.1
 [node name="CharacterBody3D" type="CharacterBody3D" parent="."]
 collision_layer = 9
 script = ExtResource("1_wu7go")
-usingControllerInput = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
 shape = SubResource("SphereShape3D_wsq2k")
@@ -63,8 +62,6 @@ shape = SubResource("SphereShape3D_po67i")
 
 [node name="Charge" type="Node3D" parent="."]
 script = ExtResource("6_4wape")
-
-[node name="Dive" type="Node3D" parent="."]
 
 [node name="Controller Diagram" parent="." instance=ExtResource("7_t26db")]
 position = Vector2(576, 590)

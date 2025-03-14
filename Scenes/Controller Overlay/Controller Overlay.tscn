@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://ci1mhqbbkxsxh"]
+[gd_scene load_steps=6 format=3 uid="uid://ci1mhqbbkxsxh"]
 
 [ext_resource type="Texture2D" uid="uid://bjjadwtbstj46" path="res://Assets/Images/inputoverlay.png" id="1_uv630"]
 [ext_resource type="Script" uid="uid://chramwa7et1yd" path="res://Scenes/Player/input_overlay.gd" id="2_brl85"]
 [ext_resource type="Texture2D" uid="uid://badc6nqq2qy43" path="res://Assets/Images/stick.png" id="3_l631x"]
 [ext_resource type="Texture2D" uid="uid://bbbmrq7kisj2f" path="res://Assets/Images/pressed.png" id="4_ty2dt"]
+[ext_resource type="Texture2D" uid="uid://bmo6k1qh7p2ky" path="res://Assets/Images/star.png" id="5_brl85"]
 
 [node name="Controller Overlay" type="Sprite2D"]
 texture = ExtResource("1_uv630")
@@ -30,3 +31,11 @@ position = Vector2(42, -66)
 
 [node name="A" type="Node2D" parent="."]
 position = Vector2(44, -24)
+
+[node name="Right Trigger" type="Node2D" parent="."]
+position = Vector2(42, -84)
+
+[node name="Charge Display" type="Sprite2D" parent="."]
+position = Vector2(1, -116)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("5_brl85")
