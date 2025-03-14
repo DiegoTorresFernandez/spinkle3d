@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://bysvfuxp5qgd2"]
 
-[ext_resource type="Script" uid="uid://b51ru50elvfu2" path="res://Scenes/Camera/Camera Look.gd" id="1_wmxkt"]
+[ext_resource type="Script" uid="uid://b51ru50elvfu2" path="res://Scenes/Camera/Look/Camera Look.gd" id="1_wmxkt"]
 
 [node name="Camera" type="Node3D"]
 

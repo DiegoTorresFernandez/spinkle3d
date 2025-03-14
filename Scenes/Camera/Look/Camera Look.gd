@@ -32,7 +32,7 @@ func _input(event: InputEvent) -> void:
 		# Set the mouse mode to visible to free the cursor.
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if player.usingControllerInput:
 		var currentSensitivity = controllerSensitivity * currentInput.length()
 		twist -= currentInput.x * currentSensitivity
@@ -46,8 +46,8 @@ func _process(delta: float) -> void:
 		pitchPivot.rotation_degrees.x = pitch
 		
 
-func lookTowards(position: Vector3) -> void:
-	self.look_at(position, Vector3.UP)
+func lookTowards(pos: Vector3) -> void:
+	self.look_at(pos, Vector3.UP)
 
 func _ready() -> void:
 	# Capture the mouse cursor for camera control.

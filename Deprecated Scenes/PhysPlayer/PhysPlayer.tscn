@@ -1,10 +1,10 @@
 [gd_scene load_steps=12 format=3 uid="uid://ciwefpicebj16"]
 
-[ext_resource type="PackedScene" uid="uid://bysvfuxp5qgd2" path="res://Scenes/Camera/Camera.tscn" id="1_ebuyu"]
+[ext_resource type="PackedScene" uid="uid://bysvfuxp5qgd2" path="res://Scenes/Camera/Look/Camera.tscn" id="1_ebuyu"]
 [ext_resource type="Texture2D" uid="uid://diquik3y61183" path="res://Assets/Images/icon.svg" id="1_uu4m8"]
 [ext_resource type="Script" uid="uid://d0jt34p3dsnba" path="res://Scenes/Player/Player Movement.gd" id="1_xojum"]
 [ext_resource type="Texture2D" uid="uid://rxucy3h2nl5x" path="res://Assets/Images/Screenshot_2023-03-10_223112.png" id="2_ddatp"]
-[ext_resource type="Script" uid="uid://c36qgqyq25a20" path="res://Scenes/Camera/Camera Guide.gd" id="3_ieqha"]
+[ext_resource type="Script" uid="uid://c36qgqyq25a20" path="res://Scenes/Camera/Guide/Camera Guide.gd" id="3_ieqha"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wsq2k"]
 

@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 
 
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("charge"):
 		charging = true
 		print("Charging!")

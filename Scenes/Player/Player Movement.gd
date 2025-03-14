@@ -5,6 +5,7 @@ extends CharacterBody3D
 
 @onready var model = $MeshInstance3D
 @onready var chargeManager = $"../Charge"
+@export var accelerationTime = 0.5
 @export var maxJumpBuffer = 0.5
 @export var diveFreezeTime = -0.5
 @export var dashForce = 40
@@ -25,6 +26,7 @@ var jumpTimer = 0
 var diving = false    
 var hasDived = false
 var moveIsCharged = false
+var secondsMoving = 0
 
 
 
@@ -32,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	apply_gravity(delta)
 	handle_chargeUpdate()
 	handle_jump(delta)
-	handle_movement()
+	handle_movement(delta)
 	handle_dive()
 	move_and_slide()
 
@@ -89,21 +91,29 @@ func handle_jump(delta: float) -> void:
 
 
 
-func handle_movement() -> void:
+func handle_movement(delta: float) -> void:
 	input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	
 	direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	
 	camera_basis = $"../Camera Guide/Camera/TwistPivot/PitchPivot/Camera3D".global_basis
+	
 	forward = (camera_basis.z - Vector3(0, camera_basis.z.y, 0)).normalized()
 	right = (camera_basis.x - Vector3(0, camera_basis.x.y, 0)).normalized()
+	
 	direction = (input_dir.x * right + input_dir.y * forward).normalized()
 	
 	if direction and not diving:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+		secondsMoving += delta
+		var percentSpeed = clamp(secondsMoving/accelerationTime,0,1)
+		velocity.x = direction.x * SPEED * percentSpeed
+		velocity.z = direction.z * SPEED * percentSpeed
 		model.look_at(model.global_transform.origin + direction, Vector3.UP)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
+		if velocity.length() < 0.1:
+			secondsMoving = 0
 
 
 

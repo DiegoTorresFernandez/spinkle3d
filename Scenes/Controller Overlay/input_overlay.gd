@@ -18,14 +18,14 @@ func _ready() -> void:
 		self.show()
 		buttonPress.hide()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if player.usingControllerInput:
 		update_stick_positions()
 		update_charge_display()
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if player.usingControllerInput:
-		handle_input_actions(event)
+		handle_input_actions()
 
 func update_stick_positions() -> void:
 	leftStick.position = leftStickOrigin + player.input_dir * 5
@@ -38,7 +38,7 @@ func update_charge_display() -> void:
 		chargeDisplay.scale = Vector2(0.1, 0.1)
 		chargeDisplay.rotation = 0
 
-func handle_input_actions(event: InputEvent) -> void:
+func handle_input_actions() -> void:
 	if Input.is_action_just_pressed("jump"):
 		buttonPress.global_position = $A.global_position
 		buttonPress.show()
