@@ -14,7 +14,7 @@ extends CharacterBody3D
 @export var chargedDashForceMultiplier = 2
 @export var chargedDashHeightMultiplier = 2
 
-var usingControllerInput = false
+var usingControllerInput = true
 
 var input_dir
 var direction
@@ -42,9 +42,13 @@ func _physics_process(delta: float) -> void:
 
 func apply_gravity(delta: float) -> void:
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		if chargeManager.charging:
+			velocity += get_gravity() * delta * 2
+		else:
+			velocity += get_gravity() * delta
 	elif hasDived:
 		hasDived = false
+		model.rotation.z = 0
 	
 	if diving and (velocity.y < (diveFreezeTime) or is_on_floor()):
 		diving = false
@@ -108,7 +112,13 @@ func handle_movement(delta: float) -> void:
 		var percentSpeed = clamp(secondsMoving/accelerationTime,0,1)
 		velocity.x = direction.x * SPEED * percentSpeed
 		velocity.z = direction.z * SPEED * percentSpeed
-		model.look_at(model.global_transform.origin + direction, Vector3.UP)
+		
+		#temporary since the current model of spinkle has a side be the front
+		#commented code makes the model look forward.
+		#model.look_at(model.global_transform.origin + direction, Vector3.UP)
+		var rotated_direction = direction.rotated(Vector3.UP, deg_to_rad(90))
+		model.look_at(model.global_transform.origin + rotated_direction, Vector3.UP)
+	
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
@@ -125,7 +135,8 @@ func handle_dive() -> void:
 		if direction:
 			dive_direction = (direction + Vector3(0, 1, 0)).normalized()
 		else:
-			var facing = $MeshInstance3D.global_basis.z
+			#quick fix, but i'm rotating the 'facing' variable because spinkle's model currently has a side as 'forward'
+			var facing = $MeshInstance3D.global_basis.z.rotated(Vector3.UP,deg_to_rad(-90))
 			dive_direction = (-facing.normalized())
 		if moveIsCharged:
 			velocity = dive_direction * Vector3(dashForce*chargedDashForceMultiplier, dashHeight*chargedDashHeightMultiplier, dashForce*chargedDashForceMultiplier)
@@ -133,3 +144,4 @@ func handle_dive() -> void:
 			chargeManager.resetCharge()
 		else:
 			velocity = dive_direction * Vector3(dashForce, dashHeight, dashForce)
+		model.rotation_degrees.z = -75

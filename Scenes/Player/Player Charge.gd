@@ -14,7 +14,6 @@ func _process(delta: float) -> void:
 	if not charged and charging:
 		currentCharge += delta
 		if currentCharge >= chargeTime:
-			print("Charged!")
 			charged = true
 			currentCharge = chargeTime
 			chargeHoldTime = 0
@@ -22,7 +21,6 @@ func _process(delta: float) -> void:
 	elif currentCharge>0:
 		chargeHoldTime += delta
 		if chargeHoldTime >= maxChargeHoldTime:
-			print("Charge Lost!")
 			resetCharge()
 
 
@@ -30,10 +28,8 @@ func _process(delta: float) -> void:
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("charge"):
 		charging = true
-		print("Charging!")
 	elif Input.is_action_just_released("charge"):
 		charging = false
-		print("Not Charging!")
 
 
 

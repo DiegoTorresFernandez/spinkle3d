@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=3 uid="uid://dfbd1d0gr7wjt"]
+[gd_scene load_steps=11 format=3 uid="uid://dfbd1d0gr7wjt"]
 
 [ext_resource type="PackedScene" uid="uid://bo0mo3up3aw7c" path="res://Scenes/Obstacles/Wall.tscn" id="2_4q60y"]
 [ext_resource type="Texture2D" uid="uid://d4ht1aighskw" path="res://Assets/Images/tempgrass.jpg" id="2_smwt2"]
 [ext_resource type="PackedScene" uid="uid://bhalfcc8kbk2q" path="res://Scenes/Obstacles/Floor.tscn" id="3_ef0pu"]
 [ext_resource type="PackedScene" uid="uid://bjl8pntyqabug" path="res://Scenes/Obstacles/Ramp.tscn" id="5_1tnve"]
 [ext_resource type="PackedScene" uid="uid://closw34q1bjb6" path="res://Scenes/Player/Player.tscn" id="5_ef0pu"]
+[ext_resource type="PackedScene" uid="uid://cftvrhv4uu3e1" path="res://Scenes/Pause Menu/Pause Menu.tscn" id="6_1tnve"]
 
 [sub_resource type="Environment" id="Environment_3emjy"]
 background_mode = 1
@@ -62,3 +63,6 @@ transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 17.4427, 2.53952, 22.6783)
 
 [node name="Floor4" parent="." instance=ExtResource("3_ef0pu")]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 27.7837, 2.5678, 23.0461)
+
+[node name="Pause Menu" parent="." instance=ExtResource("6_1tnve")]
+visible = false
