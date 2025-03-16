@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://closw34q1bjb6"]
+[gd_scene load_steps=11 format=3 uid="uid://closw34q1bjb6"]
 
 [ext_resource type="Script" uid="uid://d0jt34p3dsnba" path="res://Scenes/Player/Player Movement.gd" id="1_wu7go"]
 [ext_resource type="PackedScene" uid="uid://bypl6320xnqyx" path="res://Assets/Shapes/SpinkleWIP.blend" id="2_jmcll"]
@@ -10,11 +10,19 @@
 radius = 0.364665
 height = 1.17541
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jmcll"]
+albedo_color = Color(0, 0, 0, 1)
+
 [sub_resource type="SphereMesh" id="SphereMesh_jmcll"]
+material = SubResource("StandardMaterial3D_jmcll")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wape"]
+albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_4wape"]
+material = SubResource("StandardMaterial3D_4wape")
 
-[node name="PhysPlayer" type="Node3D"]
+[node name="Player" type="Node3D"]
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="."]
 collision_layer = 9

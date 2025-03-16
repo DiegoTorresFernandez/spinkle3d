@@ -8,11 +8,12 @@ extends CharacterBody3D
 @export var accelerationTime = 0.5
 @export var maxJumpBuffer = 0.5
 @export var diveFreezeTime = -0.5
-@export var dashForce = 40
-@export var dashHeight = 3
+@export var dashForce = 3
+@export var dashHeight = 1
 @export var chargedJumpMultiplier = 2
 @export var chargedDashForceMultiplier = 2
 @export var chargedDashHeightMultiplier = 2
+@export var chargeDashDuration = 1
 
 var usingControllerInput = true
 
@@ -24,9 +25,10 @@ var right
 var bufferJump
 var jumpTimer = 0
 var diving = false    
-var hasDived = false
 var moveIsCharged = false
 var secondsMoving = 0
+var diveDirection
+var secondsChargedDashing = 0
 
 
 
@@ -46,20 +48,9 @@ func apply_gravity(delta: float) -> void:
 			velocity += get_gravity() * delta * 2
 		else:
 			velocity += get_gravity() * delta
-	elif hasDived:
-		hasDived = false
-		model.rotation.z = 0
-	
-	if diving and (velocity.y < (diveFreezeTime) or is_on_floor()):
+	elif diving:
 		diving = false
-
-
-
-func handle_diveReset():
-	var playerIsOnFloor = hasDived and is_on_floor()
-	var playerIsStoppedInAir = (diving and (velocity.y < (diveFreezeTime) or is_on_floor()))
-	if playerIsOnFloor or playerIsStoppedInAir:
-		hasDived = false
+		model.rotation.z = 0
 
 
 
@@ -96,7 +87,8 @@ func handle_jump(delta: float) -> void:
 
 
 func handle_movement(delta: float) -> void:
-	input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	if not diving:
+		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	
 	direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	
@@ -104,10 +96,10 @@ func handle_movement(delta: float) -> void:
 	
 	forward = (camera_basis.z - Vector3(0, camera_basis.z.y, 0)).normalized()
 	right = (camera_basis.x - Vector3(0, camera_basis.x.y, 0)).normalized()
-	
+
 	direction = (input_dir.x * right + input_dir.y * forward).normalized()
-	
-	if direction and not diving:
+
+	if direction:
 		secondsMoving += delta
 		var percentSpeed = clamp(secondsMoving/accelerationTime,0,1)
 		velocity.x = direction.x * SPEED * percentSpeed
@@ -128,20 +120,31 @@ func handle_movement(delta: float) -> void:
 
 
 func handle_dive() -> void:
-	if (not hasDived or moveIsCharged) and Input.is_action_just_pressed("dive"):
+
+	if (not diving or moveIsCharged) and Input.is_action_just_pressed("dive"):
 		diving = true
-		hasDived = true
-		var dive_direction
+		
 		if direction:
-			dive_direction = (direction + Vector3(0, 1, 0)).normalized()
+			diveDirection = direction
 		else:
-			#quick fix, but i'm rotating the 'facing' variable because spinkle's model currently has a side as 'forward'
-			var facing = $MeshInstance3D.global_basis.z.rotated(Vector3.UP,deg_to_rad(-90))
-			dive_direction = (-facing.normalized())
-		if moveIsCharged:
-			velocity = dive_direction * Vector3(dashForce*chargedDashForceMultiplier, dashHeight*chargedDashHeightMultiplier, dashForce*chargedDashForceMultiplier)
-			moveIsCharged = false
-			chargeManager.resetCharge()
+			diveDirection = $MeshInstance3D.global_basis.z.rotated(Vector3.UP,deg_to_rad(90))
+		
+		if not moveIsCharged:
+			var height = Vector3.UP
+			height.y *= dashHeight
+			diveDirection = (diveDirection+height)
+		diveDirection.normalized()
+		velocity = diveDirection * dashForce
+	
+	if diving:
+		if not moveIsCharged:
+			velocity += Vector3(diveDirection.x*dashForce,0,diveDirection.z*dashForce)
 		else:
-			velocity = dive_direction * Vector3(dashForce, dashHeight, dashForce)
-		model.rotation_degrees.z = -75
+			chargeManager.chargeHoldTime = 0
+			velocity += Vector3(diveDirection.x*dashForce*2,-(get_gravity().y*get_process_delta_time()),diveDirection.z*dashForce*2)
+			secondsChargedDashing += get_process_delta_time()
+			if secondsChargedDashing > chargeDashDuration:
+				diving = false
+				secondsChargedDashing = 0
+				chargeManager.resetCharge()
+		model.rotation.z = -45
