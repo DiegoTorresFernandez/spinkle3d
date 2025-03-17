@@ -47,7 +47,7 @@ shape = SubResource("ConvexPolygonShape3D_4ohnl")
 transform = Transform3D(4.179, 0, 0, 0, 3, 0, 0, 0, 1, 0.0117154, 2, -2.72395)
 
 [node name="PhysPlayer" parent="." instance=ExtResource("5_ef0pu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54682, 3.44706, 1.43915)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.547, 90, 1.439)
 
 [node name="Ramp" parent="." instance=ExtResource("5_1tnve")]
 transform = Transform3D(5, 0, 0, 0, 0.866025, 2.5, 0, -0.5, 4.33013, 0, 1.36971, 16.0648)

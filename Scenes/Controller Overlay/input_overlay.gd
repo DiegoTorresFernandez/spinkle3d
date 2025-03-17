@@ -14,17 +14,17 @@ var rightStickOrigin = Vector2(21, -8)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	self.hide()
-	if player.usingControllerInput:
+	if player.usingControllerInput or 1==1:
 		self.show()
 		buttonPress.hide()
 
 func _process(_delta: float) -> void:
-	if player.usingControllerInput:
+	if player.usingControllerInput or 1==1:
 		update_stick_positions()
 		update_charge_display()
 
 func _input(_event: InputEvent) -> void:
-	if player.usingControllerInput:
+	if player.usingControllerInput or 1==1:
 		handle_input_actions()
 
 func update_stick_positions() -> void:

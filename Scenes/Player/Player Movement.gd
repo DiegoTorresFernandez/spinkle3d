@@ -1,21 +1,28 @@
 extends CharacterBody3D
 
-@export var SPEED = 5.0
-@export var JUMP_VELOCITY = 4.5
-
+#References
 @onready var model = $MeshInstance3D
 @onready var chargeManager = $"../Charge"
-@export var accelerationTime = 0.5
+
+#PLAYER MOVEMENT
+@export var playerSpeed = 5.0
+@export var stoppingPower = 3 #how fast the player can stop
+@export var jumpForce = 4.5
+@export var accelerationTime = 0.5 #time (in seconds) to reach full speed
+@export var fallAcceleration = 1 #how fast the player accelerates while falling
+@export var chargeGravityMultiplier = 2 #gravity is multiplied by this when charging
+
+#JUMP
 @export var maxJumpBuffer = 0.5
-@export var diveFreezeTime = -0.5
+@export var chargedJumpMultiplier = 2
+
+#DASH
 @export var dashForce = 3
 @export var dashHeight = 1
-@export var chargedJumpMultiplier = 2
-@export var chargedDashForceMultiplier = 2
-@export var chargedDashHeightMultiplier = 2
-@export var chargeDashDuration = 1
+@export var chargedDashForceMultiplier = 5
+@export var chargedDashDuration = 0.75
 
-var usingControllerInput = true
+var usingControllerInput = false
 
 var input_dir
 var direction
@@ -29,6 +36,8 @@ var moveIsCharged = false
 var secondsMoving = 0
 var diveDirection
 var secondsChargedDashing = 0
+var newFallingSpeed
+var timeFalling = 0
 
 
 
@@ -44,13 +53,20 @@ func _physics_process(delta: float) -> void:
 
 func apply_gravity(delta: float) -> void:
 	if not is_on_floor():
+		timeFalling += delta
+		var gravity = (get_gravity() * delta)
+		var fallTimeMultiplier = (1 + timeFalling * fallAcceleration)
+		newFallingSpeed = gravity * fallTimeMultiplier
 		if chargeManager.charging:
-			velocity += get_gravity() * delta * 2
+			velocity += newFallingSpeed * chargeGravityMultiplier
 		else:
-			velocity += get_gravity() * delta
+			velocity += newFallingSpeed
 	elif diving:
 		diving = false
 		model.rotation.z = 0
+		secondsChargedDashing = 0
+	else:
+		timeFalling = 0
 
 
 
@@ -65,17 +81,17 @@ func handle_chargeUpdate():
 func handle_jump(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		if moveIsCharged: 
-			velocity.y = JUMP_VELOCITY * chargedJumpMultiplier
+			velocity.y = jumpForce * chargedJumpMultiplier
 			moveIsCharged = false
 			chargeManager.resetCharge()
 		elif is_on_floor():
-			velocity.y = JUMP_VELOCITY
+			velocity.y = jumpForce
 		else:
 			bufferJump = true
 	
 	if bufferJump:
 		if is_on_floor():
-			velocity.y = JUMP_VELOCITY
+			velocity.y = jumpForce
 			bufferJump = false
 			jumpTimer = 0
 		else:
@@ -102,8 +118,8 @@ func handle_movement(delta: float) -> void:
 	if direction:
 		secondsMoving += delta
 		var percentSpeed = clamp(secondsMoving/accelerationTime,0,1)
-		velocity.x = direction.x * SPEED * percentSpeed
-		velocity.z = direction.z * SPEED * percentSpeed
+		velocity.x = direction.x * playerSpeed * percentSpeed
+		velocity.z = direction.z * playerSpeed * percentSpeed
 		
 		#temporary since the current model of spinkle has a side be the front
 		#commented code makes the model look forward.
@@ -112,8 +128,8 @@ func handle_movement(delta: float) -> void:
 		model.look_at(model.global_transform.origin + rotated_direction, Vector3.UP)
 	
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, playerSpeed * delta * stoppingPower)
+		velocity.z = move_toward(velocity.z, 0, playerSpeed * delta * stoppingPower)
 		if velocity.length() < 0.1:
 			secondsMoving = 0
 
@@ -137,14 +153,13 @@ func handle_dive() -> void:
 		velocity = diveDirection * dashForce
 	
 	if diving:
-		if not moveIsCharged:
-			velocity += Vector3(diveDirection.x*dashForce,0,diveDirection.z*dashForce)
-		else:
-			chargeManager.chargeHoldTime = 0
-			velocity += Vector3(diveDirection.x*dashForce*2,-(get_gravity().y*get_process_delta_time()),diveDirection.z*dashForce*2)
+		if secondsChargedDashing>0 or moveIsCharged:
+			velocity += Vector3(diveDirection.x*chargedDashForceMultiplier,-newFallingSpeed.y,diveDirection.z*chargedDashForceMultiplier)
 			secondsChargedDashing += get_process_delta_time()
-			if secondsChargedDashing > chargeDashDuration:
+			if secondsChargedDashing > chargedDashDuration:
 				diving = false
 				secondsChargedDashing = 0
 				chargeManager.resetCharge()
+		else:
+			velocity += Vector3(diveDirection.x*dashForce,0,diveDirection.z*dashForce)
 		model.rotation.z = -45

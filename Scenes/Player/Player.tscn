@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://closw34q1bjb6"]
+[gd_scene load_steps=12 format=3 uid="uid://closw34q1bjb6"]
 
 [ext_resource type="Script" uid="uid://d0jt34p3dsnba" path="res://Scenes/Player/Player Movement.gd" id="1_wu7go"]
 [ext_resource type="PackedScene" uid="uid://bypl6320xnqyx" path="res://Assets/Shapes/SpinkleWIP.blend" id="2_jmcll"]
@@ -22,6 +22,8 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_4wape"]
 material = SubResource("StandardMaterial3D_4wape")
 
+[sub_resource type="TorusMesh" id="TorusMesh_jmcll"]
+
 [node name="Player" type="Node3D"]
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="."]
@@ -42,6 +44,11 @@ mesh = SubResource("SphereMesh_jmcll")
 [node name="Eye2" type="MeshInstance3D" parent="CharacterBody3D/MeshInstance3D"]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 2, 2.5, 1)
 mesh = SubResource("SphereMesh_4wape")
+
+[node name="Ring" type="MeshInstance3D" parent="CharacterBody3D/MeshInstance3D"]
+transform = Transform3D(-7.28523e-08, -1.66667, 7.28523e-08, 0, -7.28523e-08, -1.66667, 1.66667, -7.28523e-08, 3.18448e-15, -2.01517, 0.41101, -8.80857e-08)
+mesh = SubResource("TorusMesh_jmcll")
+skeleton = NodePath("../..")
 
 [node name="Camera Guide" parent="." instance=ExtResource("4_4wape")]
 
