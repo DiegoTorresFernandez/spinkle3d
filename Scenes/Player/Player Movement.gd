@@ -5,22 +5,22 @@ extends CharacterBody3D
 @onready var chargeManager = $"../Charge"
 
 #PLAYER MOVEMENT
-@export var playerSpeed = 5.0
-@export var stoppingPower = 3 #how fast the player can stop
-@export var jumpForce = 4.5
+@export var playerSpeed = 6.0
+@export var stoppingPower = 2.0 #how fast the player can stop
+@export var jumpForce = 5.5
 @export var accelerationTime = 0.5 #time (in seconds) to reach full speed
 @export var fallAcceleration = 1 #how fast the player accelerates while falling
-@export var chargeGravityMultiplier = 2 #gravity is multiplied by this when charging
+@export var chargeGravityMultiplier = 3 #gravity is multiplied by this when charging
 
 #JUMP
-@export var maxJumpBuffer = 0.5
-@export var chargedJumpMultiplier = 2
+@export var maxJumpBuffer = 0.3
+@export var chargedJumpMultiplier = 2.5
 
 #DASH
 @export var dashForce = 3
-@export var dashHeight = 1
-@export var chargedDashForceMultiplier = 5
-@export var chargedDashDuration = 0.75
+@export var dashHeight = 1.5
+@export var chargedDashForceMultiplier = 15
+@export var chargedDashDuration = 0.30
 
 var usingControllerInput = false
 

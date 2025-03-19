@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://dfbd1d0gr7wjt"]
+[gd_scene load_steps=13 format=3 uid="uid://dfbd1d0gr7wjt"]
 
 [ext_resource type="PackedScene" uid="uid://bo0mo3up3aw7c" path="res://Scenes/Obstacles/Wall.tscn" id="2_4q60y"]
 [ext_resource type="Texture2D" uid="uid://d4ht1aighskw" path="res://Assets/Images/tempgrass.jpg" id="2_smwt2"]
@@ -7,15 +7,19 @@
 [ext_resource type="PackedScene" uid="uid://closw34q1bjb6" path="res://Scenes/Player/Player.tscn" id="5_ef0pu"]
 [ext_resource type="PackedScene" uid="uid://cftvrhv4uu3e1" path="res://Scenes/Pause Menu/Pause Menu.tscn" id="6_1tnve"]
 
+[sub_resource type="Sky" id="Sky_2oovd"]
+resource_local_to_scene = true
+
 [sub_resource type="Environment" id="Environment_3emjy"]
 background_mode = 1
-background_color = Color(0.953599, 0.962898, 0.91248, 1)
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 16.0
-fog_light_color = Color(0.187177, 0.206743, 0.237501, 1)
+background_color = Color(1, 1, 1, 1)
+sky = SubResource("Sky_2oovd")
+sky_custom_fov = 37.9
+fog_light_color = Color(0.561814, 0.596246, 0.650348, 1)
+fog_light_energy = 0.35
+fog_density = 0.0
 fog_depth_curve = 1e+06
 fog_depth_end = 4000.0
-volumetric_fog_enabled = true
 volumetric_fog_length = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chn4y"]
@@ -26,13 +30,16 @@ albedo_texture = ExtResource("2_smwt2")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4ohnl"]
 points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1tnve"]
+albedo_color = Color(0.873866, 0.24415, 0.457336, 1)
+
 [node name="Placeholder Level" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_3emjy")
 
 [node name="Grass" type="MeshInstance3D" parent="."]
-transform = Transform3D(196.096, 0, 0, 0, 1.0113, 0, 0, 0, 144.957, 0, 0, 0)
+transform = Transform3D(196.096, 0, 0, 0, 1.0113, 0, 0, 0, 144.957, 3.132, 0.132493, 32.0759)
 material_override = SubResource("StandardMaterial3D_chn4y")
 mesh = SubResource("BoxMesh_1jawh")
 
@@ -44,10 +51,10 @@ collision_mask = 3
 shape = SubResource("ConvexPolygonShape3D_4ohnl")
 
 [node name="Wall" parent="." instance=ExtResource("2_4q60y")]
-transform = Transform3D(4.179, 0, 0, 0, 3, 0, 0, 0, 1, 0.0117154, 2, -2.72395)
+transform = Transform3D(4.179, 0, 0, 0, 3, 0, 0, 0, 1, 0.0259404, 2, -2.63044)
 
 [node name="PhysPlayer" parent="." instance=ExtResource("5_ef0pu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.547, 90, 1.439)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.547, 22.5531, 1.439)
 
 [node name="Ramp" parent="." instance=ExtResource("5_1tnve")]
 transform = Transform3D(5, 0, 0, 0, 0.866025, 2.5, 0, -0.5, 4.33013, 0, 1.36971, 16.0648)
@@ -55,14 +62,24 @@ transform = Transform3D(5, 0, 0, 0, 0.866025, 2.5, 0, -0.5, 4.33013, 0, 1.36971,
 [node name="Floor" parent="." instance=ExtResource("3_ef0pu")]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 9.53674e-07, 2.53952, 20.5059)
 
-[node name="Floor2" parent="." instance=ExtResource("3_ef0pu")]
-transform = Transform3D(-5, 0, 7.54979e-07, 0, 1, 0, -7.54979e-07, 0, -5, 6.95022, 3.15358, 23.0188)
-
-[node name="Floor3" parent="." instance=ExtResource("3_ef0pu")]
-transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 17.4427, 2.53952, 22.6783)
-
-[node name="Floor4" parent="." instance=ExtResource("3_ef0pu")]
-transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 27.7837, 2.5678, 23.0461)
-
 [node name="Pause Menu" parent="." instance=ExtResource("6_1tnve")]
 visible = false
+
+[node name="Floor2" parent="." instance=ExtResource("3_ef0pu")]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 9.76309, 2.53952, 20.5059)
+
+[node name="Floor3" parent="." instance=ExtResource("3_ef0pu")]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 19.2709, 2.53952, 20.5059)
+
+[node name="Floor4" parent="." instance=ExtResource("3_ef0pu")]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 9.53674e-07, 2.53952, 31.6203)
+surface_material_override/0 = SubResource("StandardMaterial3D_1tnve")
+
+[node name="Floor5" parent="." instance=ExtResource("3_ef0pu")]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 9.53674e-07, 2.53952, 40.9519)
+
+[node name="Floor6" parent="." instance=ExtResource("3_ef0pu")]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, -6.40478, 8.41714, 20.5059)
+
+[node name="Floor7" parent="." instance=ExtResource("3_ef0pu")]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, -6.40478, 8.41714, 1.52006)
