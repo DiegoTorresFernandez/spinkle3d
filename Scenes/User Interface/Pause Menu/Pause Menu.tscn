@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://cftvrhv4uu3e1"]
 
-[ext_resource type="Script" uid="uid://gcgxkrsvgose" path="res://Scenes/Pause Menu/Pause Menu.gd" id="1_18b85"]
+[ext_resource type="Script" uid="uid://gcgxkrsvgose" path="res://Scenes/User Interface/Pause Menu/Pause Menu.gd" id="1_18b85"]
 
 [node name="Pause Menu" type="Control"]
 process_mode = 3

@@ -1,0 +1,103 @@
+[gd_scene load_steps=16 format=3 uid="uid://closw34q1bjb6"]
+
+[ext_resource type="Script" uid="uid://d0jt34p3dsnba" path="res://Scenes/Player/Player Movement.gd" id="1_wu7go"]
+[ext_resource type="PackedScene" uid="uid://bypl6320xnqyx" path="res://Assets/Shapes/SpinkleWIP.blend" id="2_jmcll"]
+[ext_resource type="PackedScene" uid="uid://c5rrrcv5ll4gd" path="res://Scenes/Camera/Guide/Camera Guide.tscn" id="4_4wape"]
+[ext_resource type="Script" uid="uid://ddomo5nwfu82j" path="res://Scenes/Player/Player Dive.gd" id="5_825xp"]
+[ext_resource type="Script" uid="uid://c1t7im1rmt5ht" path="res://Scenes/Player/Player Charge.gd" id="6_4wape"]
+[ext_resource type="Texture2D" uid="uid://bovicncdu0y0b" path="res://Assets/Images/healthBackground.png" id="6_t26db"]
+[ext_resource type="Script" uid="uid://0jjyjbbt7g4t" path="res://Scenes/Player/Health Overlay.gd" id="7_825xp"]
+[ext_resource type="Texture2D" uid="uid://qki7kiytbx67" path="res://Assets/Images/healthUnit.png" id="7_fk5o5"]
+[ext_resource type="PackedScene" uid="uid://ci1mhqbbkxsxh" path="res://Scenes/Controller Overlay/Controller Overlay.tscn" id="7_t26db"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jmcll"]
+radius = 0.364665
+height = 1.17541
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jmcll"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_jmcll"]
+material = SubResource("StandardMaterial3D_jmcll")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wape"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_4wape"]
+material = SubResource("StandardMaterial3D_4wape")
+
+[sub_resource type="TorusMesh" id="TorusMesh_jmcll"]
+
+[node name="Player" type="Node3D"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+collision_layer = 9
+script = ExtResource("1_wu7go")
+playerSpeed = null
+stoppingPower = null
+jumpForce = null
+accelerationTime = null
+fallAcceleration = null
+chargeGravityMultiplier = null
+maxJumpBuffer = null
+chargedJumpMultiplier = null
+dashForce = null
+dashHeight = null
+chargedDashForceMultiplier = null
+chargedDashDuration = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0934507, 0)
+shape = SubResource("CapsuleShape3D_jmcll")
+
+[node name="MeshInstance3D" parent="CharacterBody3D" instance=ExtResource("2_jmcll")]
+transform = Transform3D(-6.55671e-09, 0, 0.15, 0, 0.15, 0, -0.15, 0, -6.55671e-09, 0, 0.0625412, 0)
+
+[node name="Eye1" type="MeshInstance3D" parent="CharacterBody3D/MeshInstance3D"]
+transform = Transform3D(1, 0, -3.55271e-15, 0, 1, 0, 3.55271e-15, 0, 1, 2, 2.5, -1)
+mesh = SubResource("SphereMesh_jmcll")
+
+[node name="Eye2" type="MeshInstance3D" parent="CharacterBody3D/MeshInstance3D"]
+transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 2, 2.5, 1)
+mesh = SubResource("SphereMesh_4wape")
+
+[node name="Ring" type="MeshInstance3D" parent="CharacterBody3D/MeshInstance3D"]
+transform = Transform3D(-7.28523e-08, -1.66667, 7.28523e-08, 0, -7.28523e-08, -1.66667, 1.66667, -7.28523e-08, 3.18448e-15, -2.01517, 0.41101, -8.80857e-08)
+mesh = SubResource("TorusMesh_jmcll")
+skeleton = NodePath("../..")
+
+[node name="Camera Guide" parent="." instance=ExtResource("4_4wape")]
+
+[node name="Charge" type="Node3D" parent="."]
+script = ExtResource("6_4wape")
+
+[node name="Dive" type="Node3D" parent="."]
+script = ExtResource("5_825xp")
+
+[node name="Controller Diagram" parent="." instance=ExtResource("7_t26db")]
+position = Vector2(960, 1000)
+
+[node name="Health Overlay" type="Sprite2D" parent="."]
+position = Vector2(1679, 206)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("6_t26db")
+script = ExtResource("7_825xp")
+
+[node name="Health1" type="Sprite2D" parent="Health Overlay"]
+position = Vector2(9.99927, 163.333)
+rotation = 3.14159
+texture = ExtResource("7_fk5o5")
+
+[node name="Health2" type="Sprite2D" parent="Health Overlay"]
+position = Vector2(163.333, 310)
+rotation = -1.5708
+texture = ExtResource("7_fk5o5")
+
+[node name="Health3" type="Sprite2D" parent="Health Overlay"]
+position = Vector2(9.99915, 456.667)
+texture = ExtResource("7_fk5o5")
+
+[node name="Health4" type="Sprite2D" parent="Health Overlay"]
+position = Vector2(-143.334, 310)
+rotation = 1.5708
+texture = ExtResource("7_fk5o5")

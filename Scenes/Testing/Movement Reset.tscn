@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://b5258jvdq0dw7"]
+
+[ext_resource type="Texture2D" uid="uid://dp1q1ukof0j8n" path="res://Assets/Images/perc.jpg" id="1_0luoy"]
+[ext_resource type="Script" uid="uid://cofegr1c8h6m0" path="res://Scenes/Testing/Movement Reset.gd" id="1_t58c2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t58c2"]
+albedo_texture = ExtResource("1_0luoy")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lcjai"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lcjai"]
+
+[node name="Movement Reset" type="Node3D"]
+script = ExtResource("1_t58c2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_t58c2")
+mesh = SubResource("CapsuleMesh_lcjai")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("CapsuleShape3D_lcjai")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

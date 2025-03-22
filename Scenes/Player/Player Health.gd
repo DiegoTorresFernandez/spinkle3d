@@ -1,0 +1,40 @@
+extends Node3D
+
+@onready var player = $"../CharacterBody3D"
+@onready var healthOverlay = $"../Health Overlay"
+@onready var mesh = $"../CharacterBody3D/MeshInstance3D"
+
+var invincibilityTime = 2
+var timeInvincible = 0
+var invincible = false
+
+@export var framesBetweenFlashes = 2
+
+
+
+func _ready() -> void:
+	GlobalSignal.connect("playerHit", _on_playerHit)
+
+
+
+
+
+func _on_playerHit():
+	if not invincible:
+		player.playerHealth -= 1
+		healthOverlay.loseHealth()
+		invincible = true
+
+
+
+
+
+func _process(delta: float) -> void:
+	if invincible:
+		timeInvincible += delta
+		if int(timeInvincible*100) % framesBetweenFlashes == 0:
+			mesh.visible = not mesh.visible
+		if timeInvincible > invincibilityTime:
+			invincible = false
+			timeInvincible = 0
+			mesh.visible = true

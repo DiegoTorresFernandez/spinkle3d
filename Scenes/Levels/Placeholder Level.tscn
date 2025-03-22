@@ -1,11 +1,14 @@
-[gd_scene load_steps=13 format=3 uid="uid://dfbd1d0gr7wjt"]
+[gd_scene load_steps=16 format=3 uid="uid://dfbd1d0gr7wjt"]
 
 [ext_resource type="PackedScene" uid="uid://bo0mo3up3aw7c" path="res://Scenes/Obstacles/Wall.tscn" id="2_4q60y"]
 [ext_resource type="Texture2D" uid="uid://d4ht1aighskw" path="res://Assets/Images/tempgrass.jpg" id="2_smwt2"]
 [ext_resource type="PackedScene" uid="uid://bhalfcc8kbk2q" path="res://Scenes/Obstacles/Floor.tscn" id="3_ef0pu"]
 [ext_resource type="PackedScene" uid="uid://bjl8pntyqabug" path="res://Scenes/Obstacles/Ramp.tscn" id="5_1tnve"]
 [ext_resource type="PackedScene" uid="uid://closw34q1bjb6" path="res://Scenes/Player/Player.tscn" id="5_ef0pu"]
-[ext_resource type="PackedScene" uid="uid://cftvrhv4uu3e1" path="res://Scenes/Pause Menu/Pause Menu.tscn" id="6_1tnve"]
+[ext_resource type="PackedScene" uid="uid://cftvrhv4uu3e1" path="res://Scenes/User Interface/Pause Menu/Pause Menu.tscn" id="6_1tnve"]
+[ext_resource type="PackedScene" uid="uid://drjhnjncies6i" path="res://Scenes/Testing/Damage Box.tscn" id="7_2oovd"]
+[ext_resource type="PackedScene" uid="uid://b5258jvdq0dw7" path="res://Scenes/Testing/Movement Reset.tscn" id="8_qjnyq"]
+[ext_resource type="PackedScene" uid="uid://dtvaodslk8bgw" path="res://Scenes/Testing/Charge Reset.tscn" id="9_pl760"]
 
 [sub_resource type="Sky" id="Sky_2oovd"]
 resource_local_to_scene = true
@@ -24,6 +27,10 @@ volumetric_fog_length = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chn4y"]
 albedo_texture = ExtResource("2_smwt2")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv2_triplanar_sharpness = 40.7859
+uv2_world_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_1jawh"]
 
@@ -83,3 +90,15 @@ transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, -6.40478, 8.41714, 20.5059)
 
 [node name="Floor7" parent="." instance=ExtResource("3_ef0pu")]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, -6.40478, 8.41714, 1.52006)
+
+[node name="Damage Box" parent="." instance=ExtResource("7_2oovd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3189, 1.13642, 8.54521)
+
+[node name="Movement Reset" parent="." instance=ExtResource("8_qjnyq")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 6.45692, 3.91496, 30.3424)
+
+[node name="Movement Reset2" parent="." instance=ExtResource("8_qjnyq")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 11.6495, 4.20357, 32.9861)
+
+[node name="Charge Reset" parent="." instance=ExtResource("9_pl760")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.87255, 4.10004, 25.4973)

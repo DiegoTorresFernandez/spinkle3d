@@ -14,6 +14,12 @@ var deadzone = 0
 var currentInput = Vector2.ZERO
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouse or event is InputEventKey:
+		player.usingControllerInput = false
+	else:
+		player.usingControllerInput = true
+		
+	
 	# Check if the event is a mouse motion event.
 	if not (player.usingControllerInput) and (event is InputEventMouseMotion):
 		# Update twist and pitch based on mouse movement and sensitivity.

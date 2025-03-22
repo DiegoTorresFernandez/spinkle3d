@@ -1,3 +1,5 @@
 extends Node
 
-signal playerIsMoving
+signal playerHit
+signal resetPlayerMovement
+signal resetPlayerCharge

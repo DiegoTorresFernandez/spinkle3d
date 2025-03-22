@@ -1,11 +1,18 @@
 extends Node3D
 
+@onready var diveManager = $"../Dive"
+@onready var player = $"../CharacterBody3D"
+
 @export var chargeTime = 1
 @export var maxChargeHoldTime = 3
 var currentCharge = 0
 var charged = false
 var chargeHoldTime = 0
 var charging = false
+
+
+
+
 
 func _process(delta: float) -> void:
 	#this currently starts the charge hold timer the moment you're charged
@@ -14,14 +21,14 @@ func _process(delta: float) -> void:
 	if not charged and charging:
 		currentCharge += delta
 		if currentCharge >= chargeTime:
-			charged = true
-			currentCharge = chargeTime
-			chargeHoldTime = 0
+			fillCharge()
 	
 	elif currentCharge>0:
 		chargeHoldTime += delta
 		if chargeHoldTime >= maxChargeHoldTime:
 			resetCharge()
+
+
 
 
 
@@ -33,7 +40,24 @@ func _input(_event: InputEvent) -> void:
 
 
 
+
+
+func handle_chargeUpdate():
+	if charged and Input.is_action_just_pressed("charge") and not diveManager.diving:
+		player.moveIsCharged = true
+	elif not charged:
+		player.moveIsCharged = false
+
+
+
+
+
 func resetCharge():
 	charged = false
 	currentCharge = 0
+	chargeHoldTime = 0
+
+func fillCharge():
+	charged = true
+	currentCharge = chargeTime
 	chargeHoldTime = 0

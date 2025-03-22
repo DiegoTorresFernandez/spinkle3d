@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://dtvaodslk8bgw"]
+
+[ext_resource type="Script" uid="uid://dvi2e7i680sh" path="res://Charge Reset.gd" id="1_wt4e0"]
+[ext_resource type="Texture2D" uid="uid://bovicncdu0y0b" path="res://Assets/Images/healthBackground.png" id="2_p2jg8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_urjmw"]
+albedo_texture = ExtResource("2_p2jg8")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mt2q0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oga2h"]
+
+[node name="Charge Reset" type="Node3D"]
+script = ExtResource("1_wt4e0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_urjmw")
+mesh = SubResource("CapsuleMesh_mt2q0")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_oga2h")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

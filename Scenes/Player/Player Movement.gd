@@ -3,51 +3,53 @@ extends CharacterBody3D
 #References
 @onready var model = $MeshInstance3D
 @onready var chargeManager = $"../Charge"
+@onready var diveManager = $"../Dive"
+@onready var jumpManager = $"../Jump"
 
 #PLAYER MOVEMENT
 @export var playerSpeed = 6.0
 @export var stoppingPower = 2.0 #how fast the player can stop
-@export var jumpForce = 5.5
+
 @export var accelerationTime = 0.5 #time (in seconds) to reach full speed
 @export var fallAcceleration = 1 #how fast the player accelerates while falling
 @export var chargeGravityMultiplier = 3 #gravity is multiplied by this when charging
 
-#JUMP
-@export var maxJumpBuffer = 0.3
-@export var chargedJumpMultiplier = 2.5
-
-#DASH
-@export var dashForce = 3
-@export var dashHeight = 1.5
-@export var chargedDashForceMultiplier = 15
-@export var chargedDashDuration = 0.30
-
 var usingControllerInput = false
+
+#This is NOT modular! changing it will most likely break everything
+var playerHealth = 4
 
 var input_dir
 var direction
 var camera_basis
 var forward
 var right
-var bufferJump
-var jumpTimer = 0
-var diving = false    
 var moveIsCharged = false
 var secondsMoving = 0
-var diveDirection
-var secondsChargedDashing = 0
 var newFallingSpeed
 var timeFalling = 0
 
 
 
+
+
+func _ready() -> void:
+	GlobalSignal.connect("resetPlayerMovement", _on_resetPlayerMovement)
+	GlobalSignal.connect("resetPlayerCharge", _on_resetPlayerCharge)
+
+
+
+
+
 func _physics_process(delta: float) -> void:
 	apply_gravity(delta)
-	handle_chargeUpdate()
-	handle_jump(delta)
+	chargeManager.handle_chargeUpdate()
+	jumpManager.handle_jump(delta)
 	handle_movement(delta)
-	handle_dive()
+	diveManager.handle_dive()
 	move_and_slide()
+
+
 
 
 
@@ -61,49 +63,17 @@ func apply_gravity(delta: float) -> void:
 			velocity += newFallingSpeed * chargeGravityMultiplier
 		else:
 			velocity += newFallingSpeed
-	elif diving:
-		diving = false
-		model.rotation.z = 0
-		secondsChargedDashing = 0
+	elif diveManager.diving:
+		diveManager.resetDive()
 	else:
 		timeFalling = 0
 
 
 
-func handle_chargeUpdate():
-	if chargeManager.charged and Input.is_action_just_pressed("charge"):
-		moveIsCharged = true
-	elif not chargeManager.charged:
-		moveIsCharged = false
-
-
-
-func handle_jump(delta: float) -> void:
-	if Input.is_action_just_pressed("jump"):
-		if moveIsCharged: 
-			velocity.y = jumpForce * chargedJumpMultiplier
-			moveIsCharged = false
-			chargeManager.resetCharge()
-		elif is_on_floor():
-			velocity.y = jumpForce
-		else:
-			bufferJump = true
-	
-	if bufferJump:
-		if is_on_floor():
-			velocity.y = jumpForce
-			bufferJump = false
-			jumpTimer = 0
-		else:
-			jumpTimer += delta
-			if jumpTimer >= maxJumpBuffer:
-				bufferJump = false
-				jumpTimer = 0
-
 
 
 func handle_movement(delta: float) -> void:
-	if not diving:
+	if not diveManager.diving:
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	
 	direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -135,31 +105,11 @@ func handle_movement(delta: float) -> void:
 
 
 
-func handle_dive() -> void:
+func _on_resetPlayerMovement():
+	timeFalling = 0
+	jumpManager.resetJump()
+	diveManager.resetDive()
 
-	if (not diving or moveIsCharged) and Input.is_action_just_pressed("dive"):
-		diving = true
-		
-		if direction:
-			diveDirection = direction
-		else:
-			diveDirection = $MeshInstance3D.global_basis.z.rotated(Vector3.UP,deg_to_rad(90))
-		
-		if not moveIsCharged:
-			var height = Vector3.UP
-			height.y *= dashHeight
-			diveDirection = (diveDirection+height)
-		diveDirection.normalized()
-		velocity = diveDirection * dashForce
-	
-	if diving:
-		if secondsChargedDashing>0 or moveIsCharged:
-			velocity += Vector3(diveDirection.x*chargedDashForceMultiplier,-newFallingSpeed.y,diveDirection.z*chargedDashForceMultiplier)
-			secondsChargedDashing += get_process_delta_time()
-			if secondsChargedDashing > chargedDashDuration:
-				diving = false
-				secondsChargedDashing = 0
-				chargeManager.resetCharge()
-		else:
-			velocity += Vector3(diveDirection.x*dashForce,0,diveDirection.z*dashForce)
-		model.rotation.z = -45
+func _on_resetPlayerCharge():
+	timeFalling = 0
+	chargeManager.fillCharge()
