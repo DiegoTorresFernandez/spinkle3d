@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 #References
-@onready var model = $MeshInstance3D
+@onready var model = $Spinklemodel1
 @onready var chargeManager = $"../Charge"
 @onready var diveManager = $"../Dive"
 @onready var jumpManager = $"../Jump"
@@ -36,6 +36,7 @@ var timeFalling = 0
 func _ready() -> void:
 	GlobalSignal.connect("resetPlayerMovement", _on_resetPlayerMovement)
 	GlobalSignal.connect("resetPlayerCharge", _on_resetPlayerCharge)
+	GlobalSignal.connect("playerGrinding", test, 1)
 
 
 
@@ -65,7 +66,7 @@ func apply_gravity(delta: float) -> void:
 			velocity += newFallingSpeed
 	elif diveManager.diving:
 		diveManager.resetDive()
-	else:
+	elif timeFalling>0:
 		timeFalling = 0
 
 
@@ -113,3 +114,6 @@ func _on_resetPlayerMovement():
 func _on_resetPlayerCharge():
 	timeFalling = 0
 	chargeManager.fillCharge()
+
+func test(sex):
+	print(1)

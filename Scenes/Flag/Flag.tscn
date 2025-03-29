@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://yeaunxylrvrf"]
+
+[ext_resource type="Texture2D" uid="uid://rxucy3h2nl5x" path="res://Assets/Images/Screenshot_2023-03-10_223112.png" id="1_jisdl"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qwtee"]
+radius = 0.025
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_363b8"]
+cull_mode = 2
+albedo_texture = ExtResource("1_jisdl")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_grlfc"]
+material = SubResource("StandardMaterial3D_363b8")
+size = Vector2(1.5, 1)
+subdivide_width = 5
+subdivide_depth = 4
+
+[node name="Flag" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_qwtee")
+
+[node name="SoftBody3D" type="SoftBody3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.75691, 0.953369, 0)
+mesh = SubResource("PlaneMesh_grlfc")
+pinned_points = [41, 34, 27, 20, 13, 6, 19, 26, 40, 5]
+attachments/0/point_index = 41
+attachments/0/spatial_attachment_path = NodePath("")
+attachments/0/offset = Vector3(0, 0, 0)
+attachments/1/point_index = 34
+attachments/1/spatial_attachment_path = NodePath("")
+attachments/1/offset = Vector3(0, 0, 0)
+attachments/2/point_index = 27
+attachments/2/spatial_attachment_path = NodePath("")
+attachments/2/offset = Vector3(0, 0, 0)
+attachments/3/point_index = 20
+attachments/3/spatial_attachment_path = NodePath("")
+attachments/3/offset = Vector3(0, 0, 0)
+attachments/4/point_index = 13
+attachments/4/spatial_attachment_path = NodePath("")
+attachments/4/offset = Vector3(0, 0, 0)
+attachments/5/point_index = 6
+attachments/5/spatial_attachment_path = NodePath("")
+attachments/5/offset = Vector3(0, 0, 0)
+attachments/6/point_index = 19
+attachments/6/spatial_attachment_path = NodePath("")
+attachments/6/offset = Vector3(0, 0, 0)
+attachments/7/point_index = 26
+attachments/7/spatial_attachment_path = NodePath("")
+attachments/7/offset = Vector3(0, 0, 0)
+attachments/8/point_index = 40
+attachments/8/spatial_attachment_path = NodePath("")
+attachments/8/offset = Vector3(0, 0, 0)
+attachments/9/point_index = 5
+attachments/9/spatial_attachment_path = NodePath("")
+attachments/9/offset = Vector3(0, 0, 0)

@@ -1,7 +1,7 @@
 extends Node3D
 
 @onready var player = $"../CharacterBody3D"
-@onready var model = $"../CharacterBody3D/MeshInstance3D"
+@onready var model = $"../CharacterBody3D/Spinklemodel1"
 
 #DASH
 @export var dashForce = 3
@@ -26,7 +26,7 @@ func handle_dive() -> void:
 		if player.direction:
 			diveDirection = player.direction
 		else:
-			diveDirection = $MeshInstance3D.global_basis.z.rotated(Vector3.UP,deg_to_rad(90))
+			diveDirection = model.global_basis.z.rotated(Vector3.UP,deg_to_rad(90))
 		
 		if not player.moveIsCharged:
 			var height = Vector3.UP

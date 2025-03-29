@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://q3iukt8udlxq"]
+
+[ext_resource type="Script" uid="uid://cujdiqirhh645" path="res://Scenes/Rails/Rail Detection.gd" id="1_41iut"]
+
+[sub_resource type="Curve3D" id="Curve3D_1vaan"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -5),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_41iut"]
+radius = 0.1
+height = 5.0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1vaan"]
+points = PackedVector3Array(0.112396, 2.48333, 0.047046, -0.116317, -2.48333, -0.0509676, -0.116317, -2.48333, 0.047046, 0.112396, -2.48333, 0.047046, -0.0509676, 2.48333, -0.116317, -0.116317, 2.45082, 0.0797098, 0.112396, -2.45082, -0.0836313, 0.047046, -2.48333, 0.112396, 0.0797098, 2.45082, -0.116317, -0.0509676, -2.48333, -0.116317, 0.0797098, 2.45082, 0.112396, -0.116317, 2.45082, -0.0836313, -0.0836313, -2.45082, 0.112396, -0.0509676, 2.48333, 0.112396, 0.047046, -2.48333, -0.116317, 0.112396, 2.48333, -0.0509676)
+
+[node name="Straight Rail" type="Node3D"]
+script = ExtResource("1_41iut")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="Path3D" type="Path3D" parent="StaticBody3D"]
+curve = SubResource("Curve3D_1vaan")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="StaticBody3D/Path3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, -2.5)
+mesh = SubResource("CapsuleMesh_41iut")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, -2.5)
+shape = SubResource("ConvexPolygonShape3D_1vaan")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, -2.5)
+shape = SubResource("ConvexPolygonShape3D_1vaan")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dfbd1d0gr7wjt"]
+[gd_scene load_steps=18 format=3 uid="uid://dfbd1d0gr7wjt"]
 
 [ext_resource type="PackedScene" uid="uid://bo0mo3up3aw7c" path="res://Scenes/Obstacles/Wall.tscn" id="2_4q60y"]
 [ext_resource type="Texture2D" uid="uid://d4ht1aighskw" path="res://Assets/Images/tempgrass.jpg" id="2_smwt2"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://drjhnjncies6i" path="res://Scenes/Testing/Damage Box.tscn" id="7_2oovd"]
 [ext_resource type="PackedScene" uid="uid://b5258jvdq0dw7" path="res://Scenes/Testing/Movement Reset.tscn" id="8_qjnyq"]
 [ext_resource type="PackedScene" uid="uid://dtvaodslk8bgw" path="res://Scenes/Testing/Charge Reset.tscn" id="9_pl760"]
+[ext_resource type="PackedScene" uid="uid://yeaunxylrvrf" path="res://Scenes/Flag/Flag.tscn" id="10_ab20t"]
+[ext_resource type="PackedScene" uid="uid://q3iukt8udlxq" path="res://Scenes/Rails/Straight Rail.tscn" id="11_xvgxq"]
 
 [sub_resource type="Sky" id="Sky_2oovd"]
 resource_local_to_scene = true
@@ -16,8 +18,10 @@ resource_local_to_scene = true
 [sub_resource type="Environment" id="Environment_3emjy"]
 background_mode = 1
 background_color = Color(1, 1, 1, 1)
+background_energy_multiplier = 0.6
 sky = SubResource("Sky_2oovd")
 sky_custom_fov = 37.9
+glow_intensity = 8.0
 fog_light_color = Color(0.561814, 0.596246, 0.650348, 1)
 fog_light_energy = 0.35
 fog_density = 0.0
@@ -61,7 +65,7 @@ shape = SubResource("ConvexPolygonShape3D_4ohnl")
 transform = Transform3D(4.179, 0, 0, 0, 3, 0, 0, 0, 1, 0.0259404, 2, -2.63044)
 
 [node name="PhysPlayer" parent="." instance=ExtResource("5_ef0pu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.547, 22.5531, 1.439)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.547, 1.15349, 1.439)
 
 [node name="Ramp" parent="." instance=ExtResource("5_1tnve")]
 transform = Transform3D(5, 0, 0, 0, 0.866025, 2.5, 0, -0.5, 4.33013, 0, 1.36971, 16.0648)
@@ -102,3 +106,9 @@ transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 11.6495, 4.20357, 32
 
 [node name="Charge Reset" parent="." instance=ExtResource("9_pl760")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.87255, 4.10004, 25.4973)
+
+[node name="Flag" parent="." instance=ExtResource("10_ab20t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.08639, 1.90694, -2.58641)
+
+[node name="Straight Rail" parent="." instance=ExtResource("11_xvgxq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.16921, 1.41358, 0)

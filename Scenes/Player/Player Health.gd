@@ -2,7 +2,7 @@ extends Node3D
 
 @onready var player = $"../CharacterBody3D"
 @onready var healthOverlay = $"../Health Overlay"
-@onready var mesh = $"../CharacterBody3D/MeshInstance3D"
+@onready var mesh = $"../CharacterBody3D/Spinklemodel1"
 
 var invincibilityTime = 2
 var timeInvincible = 0
@@ -24,6 +24,8 @@ func _on_playerHit():
 		player.playerHealth -= 1
 		healthOverlay.loseHealth()
 		invincible = true
+		if(player.playerHealth == 0):
+			get_tree().paused = true
 
 
 

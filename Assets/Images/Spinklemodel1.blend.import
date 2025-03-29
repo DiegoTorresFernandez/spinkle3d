@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bypl6320xnqyx"
-path="res://.godot/imported/SpinkleWIP.blend-200cb3e7b754e67cedaa4756cf21715e.scn"
+uid="uid://d1nxta224sjm2"
+path="res://.godot/imported/Spinklemodel1.blend-72966b536a8e88c09f4fa1d4f372c8cb.scn"
 
 [deps]
 
-source_file="res://Assets/Shapes/SpinkleWIP.blend"
-dest_files=["res://.godot/imported/SpinkleWIP.blend-200cb3e7b754e67cedaa4756cf21715e.scn"]
+source_file="res://Assets/Images/Spinklemodel1.blend"
+dest_files=["res://.godot/imported/Spinklemodel1.blend-72966b536a8e88c09f4fa1d4f372c8cb.scn"]
 
 [params]
 

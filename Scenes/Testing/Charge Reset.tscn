@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://dtvaodslk8bgw"]
 
-[ext_resource type="Script" uid="uid://dvi2e7i680sh" path="res://Charge Reset.gd" id="1_wt4e0"]
+[ext_resource type="Script" uid="uid://dvi2e7i680sh" path="res://Scenes/Testing/Charge Reset.gd" id="1_wt4e0"]
 [ext_resource type="Texture2D" uid="uid://bovicncdu0y0b" path="res://Assets/Images/healthBackground.png" id="2_p2jg8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_urjmw"]

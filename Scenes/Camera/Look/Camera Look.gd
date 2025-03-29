@@ -5,7 +5,7 @@ var twist = 0.0
 var deadzone = 0
 @export var sensitivity = 0.1
 @export var controllerSensitivity = 2.5
-@export var movementPanSensitivity = 1
+@export var movementPanSensitivity = 4
 
 @onready var pitchPivot = $".."
 @onready var twistPivot = $"../.."
@@ -22,6 +22,7 @@ func _input(event: InputEvent) -> void:
 	
 	# Check if the event is a mouse motion event.
 	if not (player.usingControllerInput) and (event is InputEventMouseMotion):
+		
 		# Update twist and pitch based on mouse movement and sensitivity.
 		twist -= event.relative.x * sensitivity
 		pitch -= event.relative.y * sensitivity
