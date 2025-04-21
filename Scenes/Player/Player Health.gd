@@ -1,8 +1,8 @@
 extends Node3D
 
-@onready var player = $"../CharacterBody3D"
+@onready var player = $"../Grind Point/CharacterBody3D"
 @onready var healthOverlay = $"../Health Overlay"
-@onready var mesh = $"../CharacterBody3D/Spinklemodel1"
+@onready var mesh = $"../Grind Point/CharacterBody3D/Spinklemodel1"
 
 var invincibilityTime = 2
 var timeInvincible = 0

@@ -1,6 +1,6 @@
 extends Sprite2D
 
-@onready var player = $"../CharacterBody3D"
+@onready var player = $"../Grind Point/CharacterBody3D"
 @onready var leftStick = $"Left Stick"
 @onready var rightStick = $"Right Stick"
 @onready var camera = $"../Camera Guide/Camera/TwistPivot/PitchPivot/Camera3D"

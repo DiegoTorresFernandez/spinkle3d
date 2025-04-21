@@ -2,9 +2,12 @@ extends CharacterBody3D
 
 #References
 @onready var model = $Spinklemodel1
-@onready var chargeManager = $"../Charge"
-@onready var diveManager = $"../Dive"
-@onready var jumpManager = $"../Jump"
+@onready var chargeManager = $"../../Charge"
+@onready var diveManager = $"../../Dive"
+@onready var jumpManager = $"../../Jump"
+@onready var grindManager = $Grind
+@onready var camera = $"../../Camera Guide/Camera/TwistPivot/PitchPivot/Camera3D"
+@onready var grindPoint = $".."
 
 #PLAYER MOVEMENT
 @export var playerSpeed = 6.0
@@ -36,7 +39,6 @@ var timeFalling = 0
 func _ready() -> void:
 	GlobalSignal.connect("resetPlayerMovement", _on_resetPlayerMovement)
 	GlobalSignal.connect("resetPlayerCharge", _on_resetPlayerCharge)
-	GlobalSignal.connect("playerGrinding", test, 1)
 
 
 
@@ -74,12 +76,12 @@ func apply_gravity(delta: float) -> void:
 
 
 func handle_movement(delta: float) -> void:
-	if not diveManager.diving:
+	if not diveManager.diving and not grindManager.grinding:
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	
 	direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	
-	camera_basis = $"../Camera Guide/Camera/TwistPivot/PitchPivot/Camera3D".global_basis
+	camera_basis = camera.global_basis
 	
 	forward = (camera_basis.z - Vector3(0, camera_basis.z.y, 0)).normalized()
 	right = (camera_basis.x - Vector3(0, camera_basis.x.y, 0)).normalized()
@@ -114,6 +116,3 @@ func _on_resetPlayerMovement():
 func _on_resetPlayerCharge():
 	timeFalling = 0
 	chargeManager.fillCharge()
-
-func test(sex):
-	print(1)

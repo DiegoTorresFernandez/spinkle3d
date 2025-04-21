@@ -9,7 +9,7 @@ var deadzone = 0
 
 @onready var pitchPivot = $".."
 @onready var twistPivot = $"../.."
-@onready var player = $"../../../../../CharacterBody3D"
+@onready var player = $"../../../../../Grind Point/CharacterBody3D"
 
 var currentInput = Vector2.ZERO
 

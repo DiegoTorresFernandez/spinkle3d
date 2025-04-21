@@ -1,7 +1,8 @@
 extends Node3D
 
-@onready var player = $"../CharacterBody3D"
-@onready var model = $"../CharacterBody3D/Spinklemodel1"
+@onready var player = $"../Grind Point/CharacterBody3D"
+@onready var model = $"../Grind Point/CharacterBody3D/Spinklemodel1"
+@onready var chargeManager = $"../Charge"
 
 #DASH
 @export var dashForce = 3
@@ -43,7 +44,7 @@ func handle_dive() -> void:
 				#diving = false
 				#diveUsed = false
 				secondsChargedDashing = 0
-				$"../Charge".resetCharge()
+				chargeManager.resetCharge()
 		else:
 			player.velocity += Vector3(diveDirection.x*dashForce,0,diveDirection.z*dashForce)
 		model.rotation.z = -45

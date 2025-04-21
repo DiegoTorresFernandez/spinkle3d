@@ -4,7 +4,7 @@ extends RigidBody3D
 @onready var twistPivot = $Camera/TwistPivot
 @onready var pitchPivot = $Camera/TwistPivot/PitchPivot
 @onready var camera = $Camera/TwistPivot/PitchPivot/Camera3D
-@onready var player = $"../CharacterBody3D"
+@onready var player = $"../Grind Point/CharacterBody3D"
 var playerPosition
 var guidePosition
 var distanceToPlayer
@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
 	elif $Area3D.body_entered:
 		for collider in $Area3D.get_overlapping_bodies():
 			if(collider.name == "CharacterBody3D"):
-				linear_velocity = $"../CharacterBody3D".velocity * 0.8
+				linear_velocity = player.velocity * 0.8
 	
 	#two possible solutions to aiming the camera: 
 	#1. adding player.direction points the cam where you're going

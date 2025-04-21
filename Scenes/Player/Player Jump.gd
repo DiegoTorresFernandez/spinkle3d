@@ -1,7 +1,8 @@
 extends Node3D
 
-@onready var player = $"../CharacterBody3D"
+@onready var player = $"../Grind Point/CharacterBody3D"
 @onready var chargeManager = $"../Charge"
+@onready var grindManager = $"../Grind Point/CharacterBody3D/Grind"
 
 #JUMP
 @export var maxJumpBuffer = 0.3
@@ -14,18 +15,28 @@ var playerMovementReset = false
 
 
 
+func _ready() -> void:
+	GlobalSignal.connect("makePlayerJump", jump)
+
+
 
 func handle_jump(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
-		if player.moveIsCharged: 
-			player.velocity.y = jumpForce * chargedJumpMultiplier
-			player.moveIsCharged = false
-			chargeManager.resetCharge()
-		elif player.is_on_floor() or playerMovementReset:
-			player.velocity.y = jumpForce
-			playerMovementReset = false
-		else:
-			bufferJump = true
+		jump()
+
+func jump():
+	if grindManager.grinding:
+		grindManager.grinding = false
+	
+	if player.moveIsCharged: 
+		player.velocity.y = jumpForce * chargedJumpMultiplier
+		player.moveIsCharged = false
+		chargeManager.resetCharge()
+	elif player.is_on_floor() or playerMovementReset:
+		player.velocity.y = jumpForce
+		playerMovementReset = false
+	else:
+		bufferJump = true
 	
 	if bufferJump:
 		if player.is_on_floor():
@@ -33,7 +44,7 @@ func handle_jump(delta: float) -> void:
 			bufferJump = false
 			jumpTimer = 0
 		else:
-			jumpTimer += delta
+			jumpTimer += get_process_delta_time()
 			if jumpTimer >= maxJumpBuffer:
 				bufferJump = false
 				jumpTimer = 0

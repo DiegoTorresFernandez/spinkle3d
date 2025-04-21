@@ -1,7 +1,7 @@
 extends Node3D
 
 @onready var diveManager = $"../Dive"
-@onready var player = $"../CharacterBody3D"
+@onready var player = $"../Grind Point/CharacterBody3D"
 
 @export var chargeTime = 1
 @export var maxChargeHoldTime = 3
