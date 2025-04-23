@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://bysvfuxp5qgd2"]
+[gd_scene load_steps=3 format=3 uid="uid://bysvfuxp5qgd2"]
 
 [ext_resource type="Script" uid="uid://b51ru50elvfu2" path="res://Scenes/Camera/Look/Camera Look.gd" id="1_wmxkt"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jcc1o"]
 
 [node name="Camera" type="Node3D"]
 
@@ -15,3 +17,5 @@ margin = 0.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 current = true
 script = ExtResource("1_wmxkt")
+noise = SubResource("FastNoiseLite_jcc1o")
+trauma_decay = 0.33

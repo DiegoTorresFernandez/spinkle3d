@@ -7,6 +7,16 @@ var deadzone = 0
 @export var controllerSensitivity = 2.5
 @export var movementPanSensitivity = 4
 
+#EXPERIMENTAL CAMERA SHAKE
+@export var noise: FastNoiseLite
+@export var time_scale = 100
+@export var max_h_offset = 100
+@export var max_v_offset = 100
+@export var trauma_decay = 1.0
+var time = 0
+#trauma is ideally never greater than 1
+var trauma = 0
+
 @onready var pitchPivot = $".."
 @onready var twistPivot = $"../.."
 @onready var player = $"../../../../../Grind Point/CharacterBody3D"
@@ -40,6 +50,7 @@ func _input(event: InputEvent) -> void:
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 func _process(_delta: float) -> void:
+	time += get_process_delta_time()
 	if player.usingControllerInput:
 		var currentSensitivity = controllerSensitivity * currentInput.length()
 		twist -= currentInput.x * currentSensitivity
@@ -51,7 +62,12 @@ func _process(_delta: float) -> void:
 			
 		twistPivot.rotation_degrees.y = twist
 		pitchPivot.rotation_degrees.x = pitch
-		
+	
+	if trauma > 0:
+		var shake = pow(trauma, 2)
+		h_offset = noise.get_noise_3d(time * time_scale,0,0) * max_h_offset * shake
+		v_offset = noise.get_noise_3d(0,time * time_scale,0) * max_v_offset * shake
+		trauma = clamp(trauma - (get_process_delta_time() * trauma_decay), 0, 1)
 
 func lookTowards(pos: Vector3) -> void:
 	self.look_at(pos, Vector3.UP)
@@ -59,3 +75,7 @@ func lookTowards(pos: Vector3) -> void:
 func _ready() -> void:
 	# Capture the mouse cursor for camera control.
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	GlobalSignal.connect("shakeCamera", applyCameraShake, 1)
+
+func applyCameraShake(trauma_in):
+	trauma = trauma_in

@@ -33,6 +33,8 @@ func handle_dive() -> void:
 			var height = Vector3.UP
 			height.y *= dashHeight
 			diveDirection = (diveDirection+height)
+		else:
+			GlobalSignal.emit_signal("shakeCamera", 0.2)
 		diveDirection.normalized()
 		player.velocity = diveDirection * dashForce
 	

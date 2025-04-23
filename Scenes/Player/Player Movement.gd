@@ -50,7 +50,8 @@ func _physics_process(delta: float) -> void:
 	jumpManager.handle_jump(delta)
 	handle_movement(delta)
 	diveManager.handle_dive()
-	move_and_slide()
+	if not grindManager.grinding:
+		move_and_slide()
 
 
 
@@ -69,6 +70,8 @@ func apply_gravity(delta: float) -> void:
 	elif diveManager.diving:
 		diveManager.resetDive()
 	elif timeFalling>0:
+		if timeFalling > 1:
+			GlobalSignal.emit_signal("shakeCamera", 0.1)
 		timeFalling = 0
 
 

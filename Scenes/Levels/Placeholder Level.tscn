@@ -112,3 +112,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.08639, 1.90694, -2.58641)
 
 [node name="Straight Rail" parent="." instance=ExtResource("11_xvgxq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.16921, 1.41358, 0)
+speed = 3.0
+
+[node name="Straight Rail2" parent="." instance=ExtResource("11_xvgxq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7032, 1.41358, 0)
+speed = 3.0
