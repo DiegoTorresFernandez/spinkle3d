@@ -4,6 +4,8 @@ extends Node3D
 @onready var player = $".."
 @onready var jumpManager = $"../../../Jump"
 
+@export var launch_force = 10
+
 var currentRail
 var grindFollower
 var grinding = false
@@ -44,3 +46,11 @@ func _process(delta: float) -> void:
 			grindFollower.progress_ratio = 0.95
 			grinding = false
 			GlobalSignal.emit_signal("makePlayerJump")
+			player.velocity += getLaunchDirection()
+
+func getLaunchDirection() -> Vector3:
+	grindFollower.progress_ratio = 0.9
+	var almostEndPoint = grindFollower.global_position
+	grindFollower.progress_ratio = 1
+	var endPoint = grindFollower.global_position
+	return (endPoint - almostEndPoint).normalized() * launch_force

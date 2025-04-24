@@ -1,5 +1,6 @@
 [gd_scene load_steps=18 format=3 uid="uid://dfbd1d0gr7wjt"]
 
+[ext_resource type="Texture2D" uid="uid://02f1tqfwhqyd" path="res://Assets/Images/tempbox.jpg" id="1_mpy42"]
 [ext_resource type="PackedScene" uid="uid://bo0mo3up3aw7c" path="res://Scenes/Obstacles/Wall.tscn" id="2_4q60y"]
 [ext_resource type="Texture2D" uid="uid://d4ht1aighskw" path="res://Assets/Images/tempgrass.jpg" id="2_smwt2"]
 [ext_resource type="PackedScene" uid="uid://bhalfcc8kbk2q" path="res://Scenes/Obstacles/Floor.tscn" id="3_ef0pu"]
@@ -7,27 +8,19 @@
 [ext_resource type="PackedScene" uid="uid://closw34q1bjb6" path="res://Scenes/Player/Player.tscn" id="5_ef0pu"]
 [ext_resource type="PackedScene" uid="uid://cftvrhv4uu3e1" path="res://Scenes/User Interface/Pause Menu/Pause Menu.tscn" id="6_1tnve"]
 [ext_resource type="PackedScene" uid="uid://drjhnjncies6i" path="res://Scenes/Testing/Damage Box.tscn" id="7_2oovd"]
-[ext_resource type="PackedScene" uid="uid://b5258jvdq0dw7" path="res://Scenes/Testing/Movement Reset.tscn" id="8_qjnyq"]
-[ext_resource type="PackedScene" uid="uid://dtvaodslk8bgw" path="res://Scenes/Testing/Charge Reset.tscn" id="9_pl760"]
 [ext_resource type="PackedScene" uid="uid://yeaunxylrvrf" path="res://Scenes/Flag/Flag.tscn" id="10_ab20t"]
 [ext_resource type="PackedScene" uid="uid://q3iukt8udlxq" path="res://Scenes/Rails/Straight Rail.tscn" id="11_xvgxq"]
 
-[sub_resource type="Sky" id="Sky_2oovd"]
-resource_local_to_scene = true
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_u0oew"]
+panorama = ExtResource("1_mpy42")
 
-[sub_resource type="Environment" id="Environment_3emjy"]
-background_mode = 1
-background_color = Color(1, 1, 1, 1)
-background_energy_multiplier = 0.6
-sky = SubResource("Sky_2oovd")
-sky_custom_fov = 37.9
-glow_intensity = 8.0
-fog_light_color = Color(0.561814, 0.596246, 0.650348, 1)
-fog_light_energy = 0.35
-fog_density = 0.0
-fog_depth_curve = 1e+06
-fog_depth_end = 4000.0
-volumetric_fog_length = 1.0
+[sub_resource type="Sky" id="Sky_2v243"]
+sky_material = SubResource("PanoramaSkyMaterial_u0oew")
+
+[sub_resource type="Environment" id="Environment_bqk6q"]
+background_mode = 2
+background_energy_multiplier = 1.45
+sky = SubResource("Sky_2v243")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chn4y"]
 albedo_texture = ExtResource("2_smwt2")
@@ -46,74 +39,83 @@ albedo_color = Color(0.873866, 0.24415, 0.457336, 1)
 
 [node name="Placeholder Level" type="Node3D"]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_3emjy")
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 2
 
-[node name="Grass" type="MeshInstance3D" parent="."]
-transform = Transform3D(196.096, 0, 0, 0, 1.0113, 0, 0, 0, 144.957, 3.132, 0.132493, 32.0759)
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(960, 540)
+render_target_update_mode = 4
+
+[node name="Main" type="Node3D" parent="SubViewportContainer/SubViewport"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport/Main"]
+environment = SubResource("Environment_bqk6q")
+
+[node name="Grass" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Main"]
+transform = Transform3D(67.639, 0, 0, 0, 1.0113, 0, 0, 0, 64.7793, 1.74656, 0.132493, 16.4344)
 material_override = SubResource("StandardMaterial3D_chn4y")
 mesh = SubResource("BoxMesh_1jawh")
+skeleton = NodePath("../../../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Grass"]
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Main/Grass"]
 collision_layer = 3
 collision_mask = 3
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Grass/StaticBody3D"]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Main/Grass/StaticBody3D"]
 shape = SubResource("ConvexPolygonShape3D_4ohnl")
 
-[node name="Wall" parent="." instance=ExtResource("2_4q60y")]
+[node name="Wall" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("2_4q60y")]
 transform = Transform3D(4.179, 0, 0, 0, 3, 0, 0, 0, 1, 0.0259404, 2, -2.63044)
 
-[node name="PhysPlayer" parent="." instance=ExtResource("5_ef0pu")]
+[node name="PhysPlayer" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("5_ef0pu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.547, 1.15349, 1.439)
 
-[node name="Ramp" parent="." instance=ExtResource("5_1tnve")]
+[node name="Ramp" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("5_1tnve")]
 transform = Transform3D(5, 0, 0, 0, 0.866025, 2.5, 0, -0.5, 4.33013, 0, 1.36971, 16.0648)
 
-[node name="Floor" parent="." instance=ExtResource("3_ef0pu")]
+[node name="Floor" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("3_ef0pu")]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 9.53674e-07, 2.53952, 20.5059)
 
-[node name="Pause Menu" parent="." instance=ExtResource("6_1tnve")]
-visible = false
-
-[node name="Floor2" parent="." instance=ExtResource("3_ef0pu")]
+[node name="Floor2" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("3_ef0pu")]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 9.76309, 2.53952, 20.5059)
 
-[node name="Floor3" parent="." instance=ExtResource("3_ef0pu")]
+[node name="Floor3" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("3_ef0pu")]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 19.2709, 2.53952, 20.5059)
 
-[node name="Floor4" parent="." instance=ExtResource("3_ef0pu")]
+[node name="Floor4" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("3_ef0pu")]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 9.53674e-07, 2.53952, 31.6203)
 surface_material_override/0 = SubResource("StandardMaterial3D_1tnve")
 
-[node name="Floor5" parent="." instance=ExtResource("3_ef0pu")]
+[node name="Floor5" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("3_ef0pu")]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 9.53674e-07, 2.53952, 40.9519)
 
-[node name="Floor6" parent="." instance=ExtResource("3_ef0pu")]
+[node name="Floor6" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("3_ef0pu")]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, -6.40478, 8.41714, 20.5059)
 
-[node name="Floor7" parent="." instance=ExtResource("3_ef0pu")]
+[node name="Floor7" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("3_ef0pu")]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, -6.40478, 8.41714, 1.52006)
 
-[node name="Damage Box" parent="." instance=ExtResource("7_2oovd")]
+[node name="Damage Box" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("7_2oovd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3189, 1.13642, 8.54521)
 
-[node name="Movement Reset" parent="." instance=ExtResource("8_qjnyq")]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 6.45692, 3.91496, 30.3424)
-
-[node name="Movement Reset2" parent="." instance=ExtResource("8_qjnyq")]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 11.6495, 4.20357, 32.9861)
-
-[node name="Charge Reset" parent="." instance=ExtResource("9_pl760")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.87255, 4.10004, 25.4973)
-
-[node name="Flag" parent="." instance=ExtResource("10_ab20t")]
+[node name="Flag" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("10_ab20t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.08639, 1.90694, -2.58641)
 
-[node name="Straight Rail" parent="." instance=ExtResource("11_xvgxq")]
+[node name="Straight Rail" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("11_xvgxq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.16921, 1.41358, 0)
 speed = 3.0
 
-[node name="Straight Rail2" parent="." instance=ExtResource("11_xvgxq")]
+[node name="Straight Rail2" parent="SubViewportContainer/SubViewport/Main" instance=ExtResource("11_xvgxq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7032, 1.41358, 0)
 speed = 3.0
+
+[node name="Pause Menu" parent="." instance=ExtResource("6_1tnve")]
+visible = false

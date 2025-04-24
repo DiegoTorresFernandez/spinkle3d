@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://bol7qdlnle3ur"]
+
+[ext_resource type="Script" uid="uid://d38pomuuylf6d" path="res://Scenes/Player/Player Grind.gd" id="1_5e7ht"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0kmp4"]
+size = Vector3(0.75, 0.3, 0.75)
+
+[node name="Grind" type="Node3D"]
+script = ExtResource("1_5e7ht")
+
+[node name="Grind Detection" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grind Detection"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003, -0.5, 0)
+shape = SubResource("BoxShape3D_0kmp4")
+
+[connection signal="body_entered" from="Grind Detection" to="." method="_on_grind_detection_body_entered"]

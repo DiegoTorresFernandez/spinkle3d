@@ -20,7 +20,7 @@ func _ready() -> void:
 
 
 
-func handle_jump(delta: float) -> void:
+func handle_jump() -> void:
 	if Input.is_action_just_pressed("jump"):
 		jump()
 
@@ -37,7 +37,8 @@ func jump():
 		playerMovementReset = false
 	else:
 		bufferJump = true
-	
+
+func _process(_delta: float) -> void:
 	if bufferJump:
 		if player.is_on_floor():
 			player.velocity.y = jumpForce

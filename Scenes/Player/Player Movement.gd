@@ -6,6 +6,7 @@ extends CharacterBody3D
 @onready var diveManager = $"../../Dive"
 @onready var jumpManager = $"../../Jump"
 @onready var grindManager = $Grind
+#$"../../Camera Guide/Camera/TwistPivot/PitchPivot/Camera3D"
 @onready var camera = $"../../Camera Guide/Camera/TwistPivot/PitchPivot/Camera3D"
 @onready var grindPoint = $".."
 
@@ -47,7 +48,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	apply_gravity(delta)
 	chargeManager.handle_chargeUpdate()
-	jumpManager.handle_jump(delta)
+	jumpManager.handle_jump()
 	handle_movement(delta)
 	diveManager.handle_dive()
 	if not grindManager.grinding:
@@ -72,6 +73,8 @@ func apply_gravity(delta: float) -> void:
 	elif timeFalling>0:
 		if timeFalling > 1:
 			GlobalSignal.emit_signal("shakeCamera", 0.1)
+			$"../../Impact Sound".pitch_scale = 1
+			$"../../Impact Sound".play()
 		timeFalling = 0
 
 

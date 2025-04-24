@@ -1,8 +1,25 @@
-[gd_scene load_steps=3 format=3 uid="uid://bysvfuxp5qgd2"]
+[gd_scene load_steps=6 format=3 uid="uid://bysvfuxp5qgd2"]
 
 [ext_resource type="Script" uid="uid://b51ru50elvfu2" path="res://Scenes/Camera/Look/Camera Look.gd" id="1_wmxkt"]
+[ext_resource type="Shader" uid="uid://cw45ii0li3oh7" path="res://Assets/Shaders/Pixelation Shader/pixelation.gdshader" id="2_duisu"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_jcc1o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_by7m1"]
+render_priority = 0
+shader = ExtResource("2_duisu")
+shader_parameter/depth_threshold = 0.05
+shader_parameter/reverse_depth_threshold = 0.25
+shader_parameter/normal_threshold = 0.6
+shader_parameter/darken_amount = 0.3
+shader_parameter/lighten_amount = 1.5
+shader_parameter/normal_edge_bias = Vector3(1, 1, 1)
+shader_parameter/light_direction = Vector3(-0.96, -0.18, 0.2)
+
+[sub_resource type="QuadMesh" id="QuadMesh_e0n2u"]
+material = SubResource("ShaderMaterial_by7m1")
+flip_faces = true
+size = Vector2(2, 2)
 
 [node name="Camera" type="Node3D"]
 
@@ -16,6 +33,11 @@ margin = 0.5
 [node name="Camera3D" type="Camera3D" parent="TwistPivot/PitchPivot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 current = true
+size = 3.0
 script = ExtResource("1_wmxkt")
 noise = SubResource("FastNoiseLite_jcc1o")
 trauma_decay = 0.33
+
+[node name="PostProcessing" type="MeshInstance3D" parent="TwistPivot/PitchPivot/Camera3D"]
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_e0n2u")

@@ -21,6 +21,9 @@ func _ready() -> void:
 
 func _on_playerHit():
 	if not invincible:
+		GlobalSignal.emit_signal("shakeCamera", 0.25)
+		$"../Impact Sound".pitch_scale = 0.75
+		$"../Impact Sound".play()
 		player.playerHealth -= 1
 		healthOverlay.loseHealth()
 		invincible = true

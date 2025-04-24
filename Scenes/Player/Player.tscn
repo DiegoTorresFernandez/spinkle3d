@@ -1,7 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://closw34q1bjb6"]
+[gd_scene load_steps=13 format=3 uid="uid://closw34q1bjb6"]
 
 [ext_resource type="Script" uid="uid://d0jt34p3dsnba" path="res://Scenes/Player/Player Movement.gd" id="1_wu7go"]
 [ext_resource type="PackedScene" uid="uid://ckiash0k4qeyc" path="res://Assets/Shapes/Spinkle Model 1/Spinklemodel1.blend" id="2_i5acl"]
+[ext_resource type="PackedScene" uid="uid://bol7qdlnle3ur" path="res://Scenes/Player/Player Grind.tscn" id="3_0kmp4"]
 [ext_resource type="PackedScene" uid="uid://c5rrrcv5ll4gd" path="res://Scenes/Camera/Guide/Camera Guide.tscn" id="4_4wape"]
 [ext_resource type="Script" uid="uid://ddomo5nwfu82j" path="res://Scenes/Player/Player Dive.gd" id="5_825xp"]
 [ext_resource type="Script" uid="uid://c1t7im1rmt5ht" path="res://Scenes/Player/Player Charge.gd" id="6_4wape"]
@@ -9,16 +10,11 @@
 [ext_resource type="Script" uid="uid://be30aye5n4yxt" path="res://Scenes/Player/Player Health.gd" id="7_0kmp4"]
 [ext_resource type="PackedScene" uid="uid://ci1mhqbbkxsxh" path="res://Scenes/User Interface/Controller Overlay/Controller Overlay.tscn" id="7_t26db"]
 [ext_resource type="PackedScene" uid="uid://cy628rtdl2n3h" path="res://Scenes/User Interface/Health Overlay/Health Overlay.tscn" id="9_825xp"]
-[ext_resource type="Script" uid="uid://d38pomuuylf6d" path="res://Scenes/Player/Player Grind.gd" id="10_ji083"]
+[ext_resource type="AudioStream" uid="uid://cidgbuv1l3wx5" path="res://Assets/Audio/impact.mp3" id="11_0kmp4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jmcll"]
 radius = 0.364665
 height = 1.0245
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_0kmp4"]
-size = Vector3(0.75, 0.3, 0.75)
-
-[sub_resource type="TorusMesh" id="TorusMesh_ji083"]
 
 [node name="Player" type="Node3D"]
 
@@ -37,18 +33,7 @@ shape = SubResource("CapsuleShape3D_jmcll")
 [node name="Spinklemodel1" parent="Grind Point/CharacterBody3D" instance=ExtResource("2_i5acl")]
 transform = Transform3D(0.0217672, 0, 0.249051, 0, 0.25, 0, -0.249051, 0, 0.0217672, 0, -0.0531921, -0.00725317)
 
-[node name="Grind" type="Node3D" parent="Grind Point/CharacterBody3D"]
-script = ExtResource("10_ji083")
-
-[node name="Grind Detection" type="Area3D" parent="Grind Point/CharacterBody3D/Grind"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Grind Point/CharacterBody3D/Grind/Grind Detection"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003, -0.5, 0)
-shape = SubResource("BoxShape3D_0kmp4")
-
-[node name="grindShow" type="MeshInstance3D" parent="Grind Point"]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
-mesh = SubResource("TorusMesh_ji083")
+[node name="Grind" parent="Grind Point/CharacterBody3D" instance=ExtResource("3_0kmp4")]
 
 [node name="Camera Guide" parent="." instance=ExtResource("4_4wape")]
 
@@ -60,6 +45,7 @@ script = ExtResource("5_825xp")
 
 [node name="Jump" type="Node3D" parent="."]
 script = ExtResource("6_ji083")
+maxJumpBuffer = 0.5
 
 [node name="Health" type="Node3D" parent="."]
 script = ExtResource("7_0kmp4")
@@ -70,4 +56,5 @@ position = Vector2(960, 1000)
 [node name="Health Overlay" parent="." instance=ExtResource("9_825xp")]
 position = Vector2(1685, 202)
 
-[connection signal="body_entered" from="Grind Point/CharacterBody3D/Grind/Grind Detection" to="Grind Point/CharacterBody3D/Grind" method="_on_grind_detection_body_entered"]
+[node name="Impact Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_0kmp4")
